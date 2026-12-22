@@ -71,7 +71,7 @@ const GalleryPage = () => {
 
             {/* Hero Section */}
             <section className="relative py-20 bg-slate-950 overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581000089868-38629d6d690a?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-20"></div>
+                <div className="absolute inset-0 bg-[url('/gallery-kitchen.png')] bg-cover bg-center opacity-20"></div>
                 <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950"></div>
 
                 <div className="container mx-auto px-4 relative z-10 text-center">

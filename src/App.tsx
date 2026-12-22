@@ -33,6 +33,7 @@ import NorthHuntingdon from "./pages/locations/NorthHuntingdon";
 import GalleryPage from "./pages/GalleryPage";
 import QuotePage from "./pages/QuotePage";
 import InvestmentGuidePage from "./pages/InvestmentGuidePage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const MainLayout = () => (
   <>
@@ -40,7 +41,7 @@ const MainLayout = () => (
       title="BrownBoot Repairs & Remodeling | Home Remodeling Irwin PA"
       description="Westmoreland County's trusted home repair and remodeling experts. Specializing in luxury kitchens, finished basements, and custom trim. Local, honest service."
       keywords="Home Remodeling Irwin PA, Kitchen Remodeling Greensburg, Basement Finishing Westmoreland County, Bathroom Renovations, Home Repair Manor PA"
-      canonical="https://brownbootrr.com/"
+      canonical="https://www.brownbootrr.com/"
     />
     <Hero />
     <Services />
@@ -82,6 +83,7 @@ export default function App() {
             <Route path="/locations/export" element={<Export />} />
             <Route path="/locations/jeannette" element={<Jeannette />} />
             <Route path="/locations/north-huntingdon" element={<NorthHuntingdon />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
         <Footer />

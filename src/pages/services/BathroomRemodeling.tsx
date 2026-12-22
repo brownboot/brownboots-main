@@ -13,7 +13,7 @@ const BathroomRemodeling = () => {
                 title="Bathroom Remodeling Irwin PA | Luxury Bath Renovations"
                 description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Greensburg and Irwin."
                 keywords="Bathroom Remodeling Irwin, Luxury Bath Renovations Greensburg, Custom Shower Installation, Bathroom Design Westmoreland County"
-                canonical="https://brownbootrr.com/services/bathroom-remodeling"
+                canonical="https://www.brownbootrr.com/services/bathroom-remodeling"
             />
 
             {/* Hero Section */}
