@@ -7,6 +7,7 @@ import LocationHero from '../../components/locations/LocationHero';
 import LocalMap from '../../components/locations/LocalMap';
 import ServiceFAQ from '../../components/shared/ServiceFAQ';
 import RelatedProjects from '../../components/locations/RelatedProjects';
+import TownServices from '../../components/locations/TownServices';
 import SEO from '../../components/SEO';
 
 const Export = () => {
@@ -16,7 +17,7 @@ const Export = () => {
     const faqs = [
         {
             question: `What are the building permit requirements for Export Borough?`,
-            answer: `Export Borough requires permits for structural modifications and significant plumbing or electrical work. As a smaller borough, the process is often more direct, and we coordinate directly with the borough's officials to ensure your project meets all community standards.`
+            answer: `Export Borough requires permits for many bathroom, kitchen, basement, and plumbing or electrical changes. As a smaller borough, the process is often more direct, and we coordinate with borough officials when the job needs that review.`
         },
         {
             question: `Does BrownBoot handle remodeling for older properties in downtown ${city}?`,
@@ -36,19 +37,14 @@ const Export = () => {
         <>
             <SEO
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
-                description={`Premium home remodeling in ${fullCity}. Local craftsmen dedicated to quality kitchen, bath, and structural repairs in the heart of Export.`}
+                description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Export, PA, for homes near the Heritage Trail and Manordale Farms.`}
                 keywords={`Export PA Remodeling, Home Repair Export, Kitchen Remodel Export PA, Bathroom Renovation Export, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/export"
             />
 
             <LocationSchema
-                name={`BrownBoot Repairs & Remodeling - ${city}`}
-                description={`Premier home remodeler serving ${fullCity}. Specialist in custom carpentry and historic home updates near the Westmoreland Heritage Trail.`}
-                image="/logo-primary.webp"
+                description={`Residential remodeling and repair for Export homeowners, including tile, bathrooms, flooring, basements, kitchens, and finish carpentry.`}
                 url={`https://www.brownbootrr.com/locations/export`}
-                telephone="724-995-3320"
-                address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
-                geo={{ latitude: 40.4187, longitude: -79.6231 }}
                 areaServed={[{ name: city, wikidataId: "Q2453673" }]}
                 hasMap="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12170.8436402434!2d-79.6231!3d40.4187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834ef1f79391ab1%3A0x6337a5be893c52e1!2sExport%2C%20PA!5e0!3m2!1sen!2sus!4v1709920000000!5m2!1sen!2sus"
             />
@@ -59,6 +55,8 @@ const Export = () => {
             />
 
             <RelatedProjects city={city} />
+
+            <TownServices city={city} />
 
             {/* Hyper-Local Advantage Section */}
             <section className="py-24 bg-white">
@@ -80,7 +78,7 @@ const Export = () => {
                             <div className="space-y-4 mb-8">
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <span>Heritage District Historic Preservation Expertise</span>
+                                    <span>Interior remodeling that respects older Export homes</span>
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />

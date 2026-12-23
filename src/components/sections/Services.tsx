@@ -108,8 +108,11 @@ export function Services() {
               <Link
                 to={service.link}
                 className="inline-flex items-center gap-2 font-bold text-link group-hover:gap-3 transition-all"
+                aria-label={`${service.title} details`}
               >
-                Learn More <ArrowRight className="w-4 h-4" />
+                Learn More
+                <span className="sr-only"> about {service.title}</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
           ))}

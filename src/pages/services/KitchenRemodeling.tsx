@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { ChefHat, CheckCircle2, ArrowRight, Calendar, ClipboardCheck, PencilRuler, HardHat, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import ServiceSchema from '../../components/seo/ServiceSchema';
+import RelatedLinks from '../../components/services/RelatedLinks';
 import { AnimatedGradient } from '../../components/effects/AnimatedGradient';
 import { Particles } from '../../components/effects/Particles';
 import { LightBeams } from '../../components/effects/LightBeams';
@@ -10,10 +12,16 @@ const KitchenRemodeling = () => {
     return (
         <div className="bg-white">
             <SEO
-                title="Kitchen Remodeling Irwin PA | Custom Kitchen Design"
+                title="Kitchen Remodeling Manor PA | Custom Kitchen Design"
                 description="Elevate your home with Westmoreland County's premier kitchen remodeler. Luxury custom cabinetry, quartz countertops, and modern layouts designed for longevity."
-                keywords="Kitchen Remodeling Irwin, Custom Kitchen Design Greensburg, Modern Kitchen Renovations PA, Kitchen Design Westmoreland County"
+                keywords="Kitchen Remodeling Manor PA, Custom Kitchen Design Greensburg, Modern Kitchen Renovations PA, Kitchen Design Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/kitchen-remodeling"
+            />
+            <ServiceSchema
+                name="Kitchen Remodeling"
+                description="Elevate your home with Westmoreland County's premier kitchen remodeler. Luxury custom cabinetry, quartz countertops, and modern layouts designed for longevity."
+                url="https://www.brownbootrr.com/services/kitchen-remodeling"
+                image="/gallery-kitchen.webp"
             />
 
             {/* Hero Section */}
@@ -179,6 +187,8 @@ const KitchenRemodeling = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedLinks servicePath="/services/kitchen-remodeling" />
 
             {/* CTA Section */}
             <section className="py-24 bg-white">

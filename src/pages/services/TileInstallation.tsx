@@ -5,7 +5,7 @@ const TileInstallation = () => {
         <ServiceLandingPage
             content={{
                 seoTitle: "Tile Installation Manor PA | Showers, Floors & Backsplashes",
-                seoDescription: "Tile installation for Westmoreland County homes. BrownBoot sets shower walls, bathroom floors, kitchen backsplashes, and entry tile with careful layout and clean finishing.",
+                seoDescription: "Tile installation from Manor, PA for showers, bathroom floors, kitchen backsplashes, and entry tile, with careful layout, prep, and a clean finish.",
                 seoKeywords: "Tile Installation Manor PA, Shower Tile Westmoreland County, Bathroom Floor Tile, Kitchen Backsplash Installation, Tile Contractor Irwin PA",
                 canonical: "https://www.brownbootrr.com/services/tile-installation",
                 schemaName: "Tile Installation",

@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { canonicalUrl, SITE_ORIGIN } from '../lib/site';
+import BreadcrumbSchema from './seo/BreadcrumbSchema';
 
 interface SEOProps {
     title: string;
@@ -23,6 +24,8 @@ const SEO = ({ title, description, keywords, canonical, noindex, image }: SEOPro
         : DEFAULT_OG_IMAGE;
 
     return (
+        <>
+        <BreadcrumbSchema />
         <Helmet>
             <title>{title}</title>
             <meta name="description" content={description} />
@@ -41,6 +44,7 @@ const SEO = ({ title, description, keywords, canonical, noindex, image }: SEOPro
             <meta name="twitter:description" content={description} />
             <meta name="twitter:image" content={ogImage} />
         </Helmet>
+        </>
     );
 };
 

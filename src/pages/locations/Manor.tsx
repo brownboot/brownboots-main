@@ -6,6 +6,7 @@ import LocationHero from '../../components/locations/LocationHero';
 import LocalMap from '../../components/locations/LocalMap';
 import ServiceFAQ from '../../components/shared/ServiceFAQ';
 import RelatedProjects from '../../components/locations/RelatedProjects';
+import TownServices from '../../components/locations/TownServices';
 import SEO from '../../components/SEO';
 
 const Manor = () => {
@@ -35,19 +36,14 @@ const Manor = () => {
         <>
             <SEO
                 title={`${fullCity} Home Remodeling & Repair | BrownBoot`}
-                description={`Owner-operated remodeling and repair in ${fullCity}. BrownBoot is based in Manor and handles tile, bathrooms, flooring, basements, kitchens, finish carpentry, and select handyman work.`}
+                description={`Owner-operated remodeling in Manor, PA. BrownBoot handles tile, bathrooms, flooring, basements, kitchens, finish carpentry, and select handyman work.`}
                 keywords={`Manor PA Remodeling, Home Repair Manor PA, Tile Installation Manor, Bathroom Remodel Manor PA, Flooring Installation Manor`}
                 canonical="https://www.brownbootrr.com/locations/manor"
             />
 
             <LocationSchema
-                name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Manor-based residential remodeling and repair. Tile, bathrooms, flooring, basements, kitchens, interior carpentry, and select handyman services.`}
-                image="/logo-primary.webp"
                 url={`https://www.brownbootrr.com/locations/manor`}
-                telephone="724-995-3320"
-                address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
-                geo={{ latitude: 40.3345, longitude: -79.6703 }}
                 areaServed={[{ name: city }]}
                 hasMap="https://maps.google.com/maps?q=Manor%2C%20PA%2015665"
             />
@@ -58,6 +54,8 @@ const Manor = () => {
             />
 
             <RelatedProjects city={city} />
+
+            <TownServices city={city} />
 
             <section className="py-24 bg-white">
                 <div className="container mx-auto px-4">

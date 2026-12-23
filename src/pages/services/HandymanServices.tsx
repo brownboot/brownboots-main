@@ -5,7 +5,7 @@ const HandymanServices = () => {
         <ServiceLandingPage
             content={{
                 seoTitle: "Handyman Services Manor PA | Home Repairs & Finish Work",
-                seoDescription: "Select handyman services for Westmoreland County homeowners. BrownBoot handles interior repairs, finish fixes, fixture swaps, and punch-list work without treating your house like a job site for a large crew.",
+                seoDescription: "Select handyman services from Manor, PA for interior repairs, finish fixes, fixture swaps, and punch-list work for Westmoreland County homes.",
                 seoKeywords: "Handyman Services Manor PA, Home Repair Westmoreland County, Interior Home Repairs, Punch List Work, Residential Handyman Irwin PA",
                 canonical: "https://www.brownbootrr.com/services/handyman-services",
                 schemaName: "Handyman Services",

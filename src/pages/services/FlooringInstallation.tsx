@@ -5,7 +5,7 @@ const FlooringInstallation = () => {
         <ServiceLandingPage
             content={{
                 seoTitle: "Flooring Installation Manor PA | LVP, Hardwood & Laminate",
-                seoDescription: "Flooring installation for Westmoreland County homes. BrownBoot installs luxury vinyl, hardwood, laminate, and related floor updates with attention to subfloors, transitions, and trim.",
+                seoDescription: "Flooring installation from Manor, PA for luxury vinyl, hardwood, and laminate, with attention to subfloors, transitions, trim, and everyday wear.",
                 seoKeywords: "Flooring Installation Manor PA, LVP Installation Westmoreland County, Hardwood Floor Installation, Laminate Flooring Irwin PA, Floor Replacement",
                 canonical: "https://www.brownbootrr.com/services/flooring-installation",
                 schemaName: "Flooring Installation",

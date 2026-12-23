@@ -7,6 +7,7 @@ import LocationHero from '../../components/locations/LocationHero';
 import LocalMap from '../../components/locations/LocalMap';
 import ServiceFAQ from '../../components/shared/ServiceFAQ';
 import RelatedProjects from '../../components/locations/RelatedProjects';
+import TownServices from '../../components/locations/TownServices';
 import SEO from '../../components/SEO';
 
 const Irwin = () => {
@@ -20,15 +21,15 @@ const Irwin = () => {
         },
         {
             question: `Does the clay-heavy soil in neighborhoods like Penns Woods affect remodeling?`,
-            answer: `Yes, the Westmoreland series silt loam in the Irwin area can have high clay content. This is a critical factor for additions and basement projects. We ensure all footings and drainage systems are engineered specifically for these local soil conditions to prevent settling.`
+            answer: `Yes, the Westmoreland series silt loam in the Irwin area can have high clay content. That matters for basement finishing, flooring, and tile work, because moisture and an uneven base show up quickly in a finished room. We look at those conditions before we quote the remodel.`
         },
         {
             question: `Are you a registered contractor for MAWC service areas?`,
-            answer: `Absolutely. We work frequently within the Municipal Authority of Westmoreland County (MAWC) service area in Irwin. We handle all coordination for plumbing upgrades and new line segments as part of our full-service remodeling.`
+            answer: `We work within the Municipal Authority of Westmoreland County (MAWC) service area in Irwin. For kitchen and bathroom remodels, we coordinate the plumbing details the job actually needs.`
         },
         {
             question: `Do you handle historic renovations near the Lamp Theatre?`,
-            answer: `Yes, we specialize in the unique structural needs of Irwin's older homes. Whether it's restoring crown molding in a Victorian-style home downtown or modernizing a kitchen in the Norwin area, we preserve the historic integrity while adding modern value.`
+            answer: `Yes. Older homes near the Lamp Theatre often need careful interior work. Whether it's restoring crown molding in a Victorian-style home downtown or modernizing a kitchen in the Norwin area, we keep the character of the house while updating the rooms you use.`
         }
     ];
 
@@ -36,19 +37,14 @@ const Irwin = () => {
         <>
             <SEO
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
-                description={`Premium home remodeling in ${fullCity}. From historic downtown Irwin near the Lamp Theatre to modern renovations in Sunset Valley, Penns Woods, and Norwin Estates.`}
+                description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Irwin, PA, from downtown near the Lamp Theatre to Penns Woods and Norwin Estates nearby.`}
                 keywords={`Irwin PA Remodeling, Home Repair Irwin, Kitchen Remodel Irwin PA, Bathroom Renovation Irwin, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/irwin"
             />
 
             <LocationSchema
-                name={`BrownBoot Repairs & Remodeling - ${city}`}
-                description={`Irwin's local remodeling experts. Specializing in custom kitchens, baths, and structural repairs across the Norwin area and historic Irwin.`}
-                image="/logo-primary.webp"
+                description={`Residential remodeling and repair for Irwin homeowners, including tile, bathrooms, flooring, basements, kitchens, and finish carpentry.`}
                 url={`https://www.brownbootrr.com/locations/irwin`}
-                telephone="724-995-3320"
-                address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
-                geo={{ latitude: 40.3340, longitude: -79.7028 }}
                 areaServed={[{ name: city, wikidataId: "Q1017387" }]}
                 hasMap="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3043.374465804245!2d-79.7028!3d40.3340!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834ef1f79391ab1%3A0x6337a5be893c52e1!2sIrwin%2C%20PA!5e0!3m2!1sen!2sus!4v1709920000000!5m2!1sen!2sus"
             />
@@ -59,6 +55,8 @@ const Irwin = () => {
             />
 
             <RelatedProjects city={city} />
+
+            <TownServices city={city} />
 
             {/* Hyper-Local Advantage Section */}
             <section className="py-24 bg-white">
@@ -74,13 +72,13 @@ const Irwin = () => {
                                 Deep Roots in the <span className="text-primary">Norwin Community</span>
                             </h2>
                             <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                                Remodeling in the Irwin area requires a contractor who understands the specific geological and municipal nuances of Westmoreland County. From the well-drained loams of <strong>Circleville</strong> to the complex zoning boundaries of <strong>North Huntingdon</strong> and the Borough, we bring the boots-on-the-ground knowledge your project deserves.
+                                Remodeling in the Irwin area means working with the house and the neighborhood in front of us. From homes around <strong>Circleville</strong> to streets that sit near the <strong>North Huntingdon</strong> and Borough line, we plan tile, bath, floor, basement, and kitchen work around the rooms Irwin families actually use.
                             </p>
 
                             <div className="space-y-4 mb-8">
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <span>Specialized Soil Mitigation (Westmoreland Series)</span>
+                                    <span>Tile, baths, floors, basements, and kitchens</span>
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
@@ -88,7 +86,7 @@ const Irwin = () => {
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <span>MAWC Infrastructure Coordination</span>
+                                    <span>Finish carpentry and select interior repairs</span>
                                 </div>
                             </div>
 
@@ -148,7 +146,7 @@ const Irwin = () => {
                     },
                     {
                         from: "Norwin High School Area",
-                        text: "Just minutes from the high school, we're the go-to contractor for family home updates in <strong>Penns Woods</strong> and <strong>Norwin Estates</strong>."
+                        text: "Just minutes from the high school, we handle family home updates in Penns Woods and Norwin Estates."
                     }
                 ]}
             />

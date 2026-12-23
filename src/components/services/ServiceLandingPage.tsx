@@ -3,6 +3,7 @@ import { Calendar, CheckCircle, ClipboardCheck, HardHat, PencilRuler, Phone } fr
 import { Link } from 'react-router-dom';
 import SEO from '../SEO';
 import ServiceSchema from '../seo/ServiceSchema';
+import RelatedLinks from './RelatedLinks';
 import { AnimatedGradient } from '../effects/AnimatedGradient';
 import { Particles } from '../effects/Particles';
 import { LightBeams } from '../effects/LightBeams';
@@ -209,6 +210,8 @@ const ServiceLandingPage = ({ content }: { content: ServiceLandingContent }) => 
                     </div>
                 </div>
             </section>
+
+            <RelatedLinks servicePath={new URL(content.canonical).pathname} />
 
             <section className="py-24 bg-white">
                 <div className="container mx-auto px-4 text-center">

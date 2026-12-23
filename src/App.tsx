@@ -39,9 +39,9 @@ import NotFoundPage from "./pages/NotFoundPage";
 const MainLayout = () => (
   <>
     <SEO
-      title="BrownBoot Repairs & Remodeling | Home Remodeling Irwin PA"
-      description="Westmoreland County's trusted home repair and remodeling experts. Specializing in luxury kitchens, finished basements, and custom trim. Local, honest service."
-      keywords="Home Remodeling Irwin PA, Kitchen Remodeling Greensburg, Basement Finishing Westmoreland County, Bathroom Renovations, Home Repair Manor PA"
+      title="Tile, Bathroom & Flooring Remodeling in Manor, PA | BrownBoot"
+      description="Owner-operated tile, bathroom, flooring, basement, and kitchen remodeling from Manor, PA. Residential work across Westmoreland County for local homes."
+      keywords="Tile Installation Manor PA, Bathroom Remodeling Manor PA, Flooring Installation Manor PA, Basement Remodeling, Kitchen Remodeling Westmoreland County"
       canonical="https://www.brownbootrr.com/"
     />
     <HomeBusinessSchema />
