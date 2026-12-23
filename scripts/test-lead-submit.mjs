@@ -95,18 +95,31 @@ const quoteLead = {
   email: "jane@example.com",
   phone: "(724) 555-0100",
   projectType: "tile",
-  budget: "10k-25k",
+  description: "Replace the hall bath floor tile.",
+  street: "115 McMahon Dr.",
+  budget: "not-sure",
   timeline: "asap",
   city: "Manor",
   zip: "15665",
+  heardAbout: "Neighbor referral",
+  photoCount: 2,
+  photoPathnames: [
+    "quote-photos/11111111-1111-4111-8111-111111111111.jpg",
+    "quote-photos/22222222-2222-4222-8222-222222222222.jpg",
+  ],
+  photoUploadFailed: false,
 };
 
 assert.equal(buildLeadTitle(quoteLead), "Quote: Tile Installation");
 assert.match(buildLeadDetails(quoteLead), /Project type: Tile Installation/);
-assert.match(buildLeadDetails(quoteLead), /Budget: \$10,000 - \$25,000/);
+assert.match(buildLeadDetails(quoteLead), /Project description: Replace the hall bath floor tile\./);
+assert.match(buildLeadDetails(quoteLead), /Street: 115 McMahon Dr\./);
+assert.match(buildLeadDetails(quoteLead), /Budget: Not sure yet/);
 assert.match(buildLeadDetails(quoteLead), /Timeline: As Soon As Possible/);
 assert.match(buildLeadDetails(quoteLead), /City: Manor/);
 assert.match(buildLeadDetails(quoteLead), /Zip: 15665/);
+assert.match(buildLeadDetails(quoteLead), /Heard about us: Neighbor referral/);
+assert.match(buildLeadDetails(quoteLead), /Photos submitted: 2/);
 
 resetJobberTokenCache();
 delete process.env.JOBBER_CLIENT_ID;
@@ -148,6 +161,22 @@ process.env.JOBBER_CLIENT_SECRET = "test-client-secret";
 process.env.JOBBER_REFRESH_TOKEN = "test-refresh-token";
 resetJobberTokenCache();
 
+const deleted = [];
+const photoStore = {
+  async headPhoto(pathname) {
+    return { pathname, contentType: "image/jpeg", size: 1200 };
+  },
+  async signedGetUrl(pathname) {
+    return `https://signed.example/${pathname}`;
+  },
+  async deletePhotos(pathnames) {
+    deleted.push(...pathnames);
+  },
+  async putPhoto() {
+    throw new Error("lead creation should not upload photos");
+  },
+};
+
 const jobberCalls = [];
 await withMock(async (url, options = {}) => {
   const href = String(url);
@@ -179,10 +208,26 @@ await withMock(async (url, options = {}) => {
     });
   }
 
+  if (String(parsed.query || "").includes("CreateRequestNote")) {
+    assert.equal(parsed.variables.requestId, "request-1");
+    assert.equal(parsed.variables.input.attachments.length, 2);
+    assert.match(parsed.variables.input.attachments[0].url, /^https:\/\/signed\.example\//);
+    return jsonResponse(200, {
+      data: {
+        requestCreateNote: {
+          requestNote: { id: "note-1" },
+          userErrors: [],
+        },
+      },
+    });
+  }
+
   if (String(parsed.query || "").includes("CreateRequest")) {
     assert.equal(parsed.variables.input.clientId, "client-1");
     assert.equal(parsed.variables.input.title, "Quote: Tile Installation");
     assert.match(parsed.variables.input.assessment.instructions, /jane@example.com/);
+    assert.match(parsed.variables.input.assessment.instructions, /Street: 115 McMahon Dr\./);
+    assert.match(parsed.variables.input.assessment.instructions, /Photos submitted: 2/);
     return jsonResponse(200, {
       data: {
         requestCreate: {
@@ -193,8 +238,20 @@ await withMock(async (url, options = {}) => {
     });
   }
 
+  if (String(parsed.query || "").includes("RequestPhotoStatus")) {
+    return jsonResponse(200, {
+      data: {
+        request: {
+          noteAttachments: {
+            nodes: [{ status: "READY" }, { status: "READY" }],
+          },
+        },
+      },
+    });
+  }
+
   throw new Error(`Unexpected Jobber call: ${parsed.query || href}`);
-}, () => createJobberLead(quoteLead));
+}, () => createJobberLead(quoteLead, process.env, { photoStore, sleep: async () => undefined }));
 
 assert.equal(
   jobberCalls.some((call) => call.href.includes("formsubmit.co")),
@@ -205,6 +262,85 @@ assert.equal(
   false,
   "existing clients should be reused"
 );
+assert.deepEqual(deleted, quoteLead.photoPathnames);
+
+const failedNotes = [];
+resetJobberTokenCache();
+await withMock(async (url, options = {}) => {
+  const href = String(url);
+  if (href === "https://api.getjobber.com/api/oauth/token") {
+    return jsonResponse(200, {
+      access_token: "access-token",
+      refresh_token: "test-refresh-token",
+      expires_in: 3600,
+    });
+  }
+  const parsed = JSON.parse(String(options.body || "{}"));
+  if (String(parsed.query || "").includes("FindClients")) {
+    return jsonResponse(200, { data: { clients: { nodes: [] } } });
+  }
+  if (String(parsed.query || "").includes("CreateClient")) {
+    return jsonResponse(200, {
+      data: { clientCreate: { client: { id: "client-2" }, userErrors: [] } },
+    });
+  }
+  if (String(parsed.query || "").includes("mutation CreateRequest(")) {
+    return jsonResponse(200, {
+      data: {
+        requestCreate: {
+          request: { id: "request-2", title: "Quote: Tile Installation" },
+          userErrors: [],
+        },
+      },
+    });
+  }
+  if (String(parsed.query || "").includes("CreateRequestNote")) {
+    failedNotes.push(parsed.variables.input.message);
+    return jsonResponse(200, {
+      data: {
+        requestCreateNote: {
+          requestNote: { id: "note-fail" },
+          userErrors: [],
+        },
+      },
+    });
+  }
+  throw new Error(`Unexpected Jobber call: ${parsed.query || href}`);
+}, () =>
+  createJobberLead(
+    { ...quoteLead, photoPathnames: ["https://evil.example/photo.jpg"] },
+    process.env,
+    {
+      photoStore: {
+        async headPhoto() {
+          throw new Error("arbitrary URLs must not be looked up");
+        },
+        async signedGetUrl() {
+          throw new Error("arbitrary URLs must not be signed");
+        },
+        async deletePhotos() {},
+        async putPhoto() {
+          throw new Error("unused");
+        },
+      },
+      sleep: async () => undefined,
+    }
+  )
+);
+assert.deepEqual(failedNotes, ["Photos could not be attached to this request."]);
+
+const { POST: uploadPhoto } = await import("../api/quote-photo.ts");
+const badUpload = await uploadPhoto(
+  new Request("http://localhost/api/quote-photo", {
+    method: "POST",
+    body: (() => {
+      const form = new FormData();
+      form.append("file", new Blob(["not-an-image"], { type: "text/plain" }), "note.txt");
+      return form;
+    })(),
+  })
+);
+assert.equal(badUpload.status, 400);
 
 restoreEnv();
 resetJobberTokenCache();

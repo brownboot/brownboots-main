@@ -5,25 +5,25 @@ import { Link } from 'react-router-dom';
 
 const projects = [
     {
-        image: "/gallery-kitchen.png",
+        image: "/gallery-kitchen.webp",
         title: "Modern Kitchen Transformation",
         category: "Kitchen Remodeling",
         location: "Irwin, PA"
     },
     {
-        image: "/gallery-bathroom.png",
+        image: "/gallery-bathroom.webp",
         title: "Luxury Master Suite Bath",
         category: "Bathroom Remodeling",
         location: "Greensburg, PA"
     },
     {
-        image: "/gallery-basement.png",
+        image: "/gallery-basement.webp",
         title: "Open Basement Finishing",
         category: "Basement Remodeling",
         location: "Murrysville, PA"
     },
     {
-        image: "/gallery-trim.png",
+        image: "/gallery-trim.webp",
         title: "Custom Trim & Carpentry",
         category: "Trim & Carpentry",
         location: "North Huntingdon, PA"
@@ -36,9 +36,11 @@ interface RelatedProjectsProps {
 }
 
 const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
-    const filteredProjects = city
+    const cityProjects = city
         ? projects.filter(p => p.location.includes(city)).slice(0, limit)
         : projects.slice(0, limit);
+    const filteredProjects = cityProjects.length > 0 ? cityProjects : projects.slice(0, limit);
+    const headingCity = city && cityProjects.length > 0 ? city : undefined;
 
     return (
         <section className="py-24 bg-white">
@@ -47,10 +49,10 @@ const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
                     <div>
                         <span className="text-primary font-bold uppercase tracking-widest text-sm mb-4 block">Proven Results</span>
                         <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900">
-                            {city ? `Recent Projects in ${city}` : 'Recent Projects'}
+                            {headingCity ? `Recent Projects in ${headingCity}` : 'Recent Projects'}
                         </h2>
                     </div>
-                    <Link to="/gallery" className="text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                    <Link to="/gallery" className="text-link font-bold flex items-center gap-2 hover:gap-3 transition-all">
                         View Full Gallery <ArrowRight className="w-4 h-4" />
                     </Link>
                 </div>
@@ -68,6 +70,9 @@ const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
                             <img
                                 src={project.image}
                                 alt={project.title}
+                                width={640}
+                                height={640}
+                                loading="lazy"
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-90 transition-opacity"></div>

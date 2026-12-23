@@ -8,10 +8,16 @@ export type LeadPayload = {
   email: string;
   phone: string;
   projectType: string;
+  description: string;
+  street: string;
   budget: string;
   timeline: string;
   city: string;
   zip: string;
+  heardAbout: string;
+  photoCount: number;
+  photoPathnames: string[];
+  photoUploadFailed: boolean;
 };
 
 type JobberCredentials = {
@@ -64,6 +70,7 @@ const BUDGET_LABELS: Record<string, string> = {
   "50k-100k": "$50,000 - $100,000",
   "over-50k": "$50,000+",
   "over-100k": "Over $100,000",
+  "not-sure": "Not sure yet",
 };
 
 const TIMELINE_LABELS: Record<string, string> = {
@@ -143,17 +150,31 @@ export function buildLeadDetails(lead: LeadPayload): string {
   if (lead.projectType) {
     lines.push(`Project type: ${labelFor(PROJECT_LABELS, lead.projectType)}`);
   }
-  if (lead.budget) {
-    lines.push(`Budget: ${labelFor(BUDGET_LABELS, lead.budget)}`);
+  if (lead.description) {
+    lines.push(`Project description: ${lead.description}`);
   }
-  if (lead.timeline) {
-    lines.push(`Timeline: ${labelFor(TIMELINE_LABELS, lead.timeline)}`);
+  if (lead.street) {
+    lines.push(`Street: ${lead.street}`);
   }
   if (lead.city) {
     lines.push(`City: ${lead.city}`);
   }
   if (lead.zip) {
     lines.push(`Zip: ${lead.zip}`);
+  }
+  if (lead.timeline) {
+    lines.push(`Timeline: ${labelFor(TIMELINE_LABELS, lead.timeline)}`);
+  }
+  if (lead.budget) {
+    lines.push(`Budget: ${labelFor(BUDGET_LABELS, lead.budget)}`);
+  }
+  if (lead.heardAbout) {
+    lines.push(`Heard about us: ${lead.heardAbout}`);
+  }
+  if (lead.photoPathnames.length > 0) {
+    lines.push(`Photos submitted: ${lead.photoPathnames.length}`);
+  } else if (lead.photoCount > 0 || lead.photoUploadFailed) {
+    lines.push("Photos were selected, but they could not be uploaded.");
   }
 
   return lines.join("\n");
@@ -340,7 +361,7 @@ async function createRequest(
   accessToken: string,
   clientId: string,
   lead: LeadPayload
-): Promise<void> {
+): Promise<string> {
   const data = await jobberGraphql<{
     requestCreate?: {
       request?: { id?: string | null } | null;
@@ -366,18 +387,158 @@ async function createRequest(
   );
 
   const userErrors = data.requestCreate?.userErrors || [];
-  if (userErrors.length || !data.requestCreate?.request?.id) {
+  const requestId = data.requestCreate?.request?.id;
+  if (userErrors.length || !requestId) {
     throw new Error(userErrors[0]?.message || "Jobber requestCreate failed");
+  }
+  return requestId;
+}
+
+async function createRequestNote(
+  accessToken: string,
+  requestId: string,
+  message: string,
+  attachmentUrls: string[] = []
+): Promise<void> {
+  const data = await jobberGraphql<{
+    requestCreateNote?: {
+      requestNote?: { id?: string | null } | null;
+      userErrors?: { message?: string | null }[] | null;
+    } | null;
+  }>(
+    accessToken,
+    `mutation CreateRequestNote($requestId: EncodedId!, $input: RequestCreateNoteInput!) {
+      requestCreateNote(requestId: $requestId, input: $input) {
+        requestNote { id }
+        userErrors { message path }
+      }
+    }`,
+    {
+      requestId,
+      input: {
+        message,
+        attachments: attachmentUrls.map((url) => ({ url })),
+      },
+    }
+  );
+
+  const userErrors = data.requestCreateNote?.userErrors || [];
+  if (userErrors.length || !data.requestCreateNote?.requestNote?.id) {
+    throw new Error(userErrors[0]?.message || "Jobber requestCreateNote failed");
+  }
+}
+
+async function countReadyRequestPhotos(
+  accessToken: string,
+  requestId: string
+): Promise<number> {
+  const data = await jobberGraphql<{
+    request?: {
+      noteAttachments?: {
+        nodes?: { status?: string | null }[] | null;
+      } | null;
+    } | null;
+  }>(
+    accessToken,
+    `query RequestPhotoStatus($id: EncodedId!) {
+      request(id: $id) {
+        noteAttachments(first: 10) {
+          nodes { status }
+        }
+      }
+    }`,
+    { id: requestId }
+  );
+
+  return (data.request?.noteAttachments?.nodes || []).filter(
+    (node) => node.status === "READY"
+  ).length;
+}
+
+export type JobberLeadDeps = {
+  photoStore?: import("./quotePhotos.js").QuotePhotoStore;
+  sleep?: (ms: number) => Promise<void>;
+};
+
+async function attachLeadPhotos(
+  accessToken: string,
+  requestId: string,
+  lead: LeadPayload,
+  deps: JobberLeadDeps
+): Promise<void> {
+  const wantedPhotos = lead.photoPathnames.length > 0 || lead.photoUploadFailed || lead.photoCount > 0;
+  if (!wantedPhotos) return;
+
+  const store = deps.photoStore;
+  const sleep = deps.sleep || ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
+
+  try {
+    if (lead.photoUploadFailed || lead.photoPathnames.length === 0 || !store) {
+      throw new Error("Photo upload did not complete");
+    }
+
+    const { validateStoredPhotos } = await import("./quotePhotos.js");
+    await validateStoredPhotos(store, lead.photoPathnames);
+    const urls = [];
+    for (const pathname of lead.photoPathnames) {
+      urls.push(await store.signedGetUrl(pathname));
+    }
+
+    await createRequestNote(
+      accessToken,
+      requestId,
+      "Photos from the website quote form.",
+      urls
+    );
+
+    let readyCount = 0;
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      readyCount = await countReadyRequestPhotos(accessToken, requestId);
+      if (readyCount >= lead.photoPathnames.length) break;
+      await sleep(1000);
+    }
+
+    if (readyCount >= lead.photoPathnames.length) {
+      await store.deletePhotos(lead.photoPathnames);
+      return;
+    }
+
+    await createRequestNote(
+      accessToken,
+      requestId,
+      "Photos were sent to Jobber, but the copy could not be confirmed. Temporary photo files were kept."
+    );
+  } catch (error) {
+    console.error("Quote photo attachment failed", error);
+    try {
+      await createRequestNote(
+        accessToken,
+        requestId,
+        "Photos could not be attached to this request."
+      );
+    } catch (noteError) {
+      console.error("Could not note the photo attachment failure", noteError);
+    }
   }
 }
 
 export async function createJobberLead(
   lead: LeadPayload,
-  env: NodeJS.ProcessEnv = process.env
+  env: NodeJS.ProcessEnv = process.env,
+  deps: JobberLeadDeps = {}
 ): Promise<void> {
   const credentials = readJobberCredentials(env);
   const accessToken = await refreshAccessToken(credentials);
   const existingClientId = await findExistingClient(accessToken, lead);
   const clientId = existingClientId || (await createClient(accessToken, lead));
-  await createRequest(accessToken, clientId, lead);
+  const requestId = await createRequest(accessToken, clientId, lead);
+  const photoStore =
+    deps.photoStore ||
+    (lead.photoPathnames.length > 0
+      ? (await import("./quotePhotos.js")).createBlobPhotoStore()
+      : undefined);
+  await attachLeadPhotos(accessToken, requestId, lead, {
+    photoStore,
+    sleep: deps.sleep,
+  });
 }

@@ -9,7 +9,7 @@ const TileInstallation = () => {
                 seoKeywords: "Tile Installation Manor PA, Shower Tile Westmoreland County, Bathroom Floor Tile, Kitchen Backsplash Installation, Tile Contractor Irwin PA",
                 canonical: "https://www.brownbootrr.com/services/tile-installation",
                 schemaName: "Tile Installation",
-                heroImage: "/gallery-bathroom.png",
+                heroImage: "/gallery-bathroom.webp",
                 heroImageAlt: "Bathroom with marble-look tile shower and floor",
                 heroTitle: "Tile Installation for the",
                 heroAccent: "Rooms You Use Every Day.",

@@ -8,7 +8,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const isHomepage = pathname === "/";
+  const isHomepage = pathname === "/" || pathname === "";
   const shouldShowSolid = isScrolled || !isHomepage;
 
   useEffect(() => {
@@ -39,8 +39,10 @@ export function Navbar() {
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link to="/" className="flex items-center">
             <img
-              src="/logo-navbar.png"
+              src="/logo-navbar.webp"
               alt="BrownBoot Repairs & Remodeling"
+              width={1024}
+              height={274}
               className="h-9 lg:h-11 w-auto object-contain transition-transform hover:scale-105"
             />
           </Link>
@@ -71,6 +73,7 @@ export function Navbar() {
               </Link>
               <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
                 <div className="bg-white rounded-xl shadow-xl border border-slate-100 p-2 min-w-[200px]">
+                  <Link to="/locations/manor" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-secondary rounded-lg transition-colors font-medium text-sm">Manor, PA</Link>
                   <Link to="/locations/irwin" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium text-sm">Irwin, PA</Link>
                   <Link to="/locations/greensburg" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium text-sm">Greensburg, PA</Link>
                   <Link to="/locations/murrysville" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium text-sm">Murrysville, PA</Link>
@@ -93,7 +96,6 @@ export function Navbar() {
                 <div className="bg-white rounded-xl shadow-xl border border-slate-100 p-2 min-w-[180px]">
                   <Link to="/partnerships" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium text-sm">Realtors & Trades</Link>
                   <Link to="/referrals" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium text-sm">Referral Program</Link>
-                  <Link to="/investment-guide" className="block px-4 py-2 text-primary hover:bg-red-50 rounded-lg transition-colors font-bold text-sm">Home Investment Guide</Link>
                 </div>
               </div>
             </div>
@@ -146,7 +148,7 @@ export function Navbar() {
             {/* Menu Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 shrink-0">
               <Link to="/" onClick={close}>
-                <img src="/logo-navbar.png" alt="BrownBoot" className="h-9 w-auto brightness-0 invert" />
+                <img src="/logo-navbar.webp" alt="BrownBoot" width={1024} height={274} className="h-9 w-auto brightness-0 invert" />
               </Link>
               <button
                 onClick={close}
@@ -234,13 +236,6 @@ export function Navbar() {
               >
                 <Phone className="w-5 h-5" /> (724) 995-3320
               </a>
-              <Link
-                to="/investment-guide"
-                onClick={close}
-                className="w-full text-center text-primary font-bold text-sm py-3 active:opacity-70 transition-opacity"
-              >
-                Download Free Investment Guide →
-              </Link>
             </motion.div>
           </motion.div>
         )}

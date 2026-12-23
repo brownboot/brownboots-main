@@ -21,8 +21,10 @@ const KitchenRemodeling = () => {
                 <div className="absolute inset-0 z-0 text-center">
                     <div className="absolute inset-0 bg-slate-950/70 z-10" />
                     <img
-                        src="/gallery-kitchen.png"
+                        src="/gallery-kitchen.webp"
                         alt="Kitchen Remodeling"
+                        width={640}
+                        height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"
                     />
                     <div className="absolute inset-0 opacity-30 pointer-events-none z-10">
@@ -51,12 +53,6 @@ const KitchenRemodeling = () => {
                                 className="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-red-700 transition-all shadow-xl shadow-primary/20"
                             >
                                 Get Free Quote
-                            </Link>
-                            <Link
-                                to="/investment-guide"
-                                className="w-full sm:w-auto inline-flex items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/20 transition-all"
-                            >
-                                See Price Guide
                             </Link>
                         </div>
                     </motion.div>
@@ -200,12 +196,6 @@ const KitchenRemodeling = () => {
                                     className="inline-flex items-center justify-center bg-primary text-white px-12 py-6 rounded-full font-bold text-xl hover:bg-red-700 transition-all shadow-2xl shadow-primary/40"
                                 >
                                     Get Free Quote
-                                </Link>
-                                <Link
-                                    to="/investment-guide"
-                                    className="inline-flex items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 text-white px-12 py-6 rounded-full font-bold text-xl hover:bg-white/20 transition-all shadow-2xl"
-                                >
-                                    See Price Guide
                                 </Link>
                             </div>
                         </div>

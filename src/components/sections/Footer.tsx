@@ -11,8 +11,11 @@ export function Footer() {
           <div>
             <Link to="/" className="inline-block mb-6">
               <img
-                src="/logo-primary.png"
+                src="/logo-primary.webp"
                 alt="BrownBoot Logo"
+                width={1024}
+                height={916}
+                loading="lazy"
                 className="h-20 w-auto"
               />
             </Link>
@@ -61,7 +64,6 @@ export function Footer() {
               <li><Link to="/services/tile-installation" className="hover:text-white transition-colors">Tile Installation</Link></li>
               <li><Link to="/services/flooring-installation" className="hover:text-white transition-colors">Flooring Installation</Link></li>
               <li><Link to="/services/handyman-services" className="hover:text-white transition-colors">Handyman Services</Link></li>
-              <li><Link to="/investment-guide" className="text-primary font-bold hover:text-red-700 transition-colors">Home Investment Guide</Link></li>
             </ul>
           </div>
 

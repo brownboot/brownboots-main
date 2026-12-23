@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { ArrowRight, Star, Clock, ShieldCheck, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
 import { AnimatedGradient } from "../effects/AnimatedGradient";
 import { Particles } from "../effects/Particles";
 import { LightBeams } from "../effects/LightBeams";
@@ -12,8 +11,11 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-slate-950/60 z-10" />
         <img
-          src="/hero-home-v3.jpg"
-          alt="Luxury Remodeling"
+          src="/hero-home-v3.webp"
+          alt="Finished residential interior remodeled by BrownBoot"
+          width={768}
+          height={1024}
+          fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900/80 to-slate-950/80 z-10" />
@@ -76,13 +78,6 @@ export function Hero() {
               >
                 Request A Quote <ArrowRight className="w-5 h-5" />
               </a>
-
-              <Link
-                to="/investment-guide"
-                className="w-full sm:w-auto inline-flex items-center justify-center bg-primary text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-red-700 transition-all shadow-xl shadow-primary/20"
-              >
-                See Our Pricing
-              </Link>
             </div>
 
             {/* Trust Indicators */}

@@ -5,55 +5,55 @@ import SEO from '../components/SEO';
 
 const projects = [
     {
-        image: "/gallery-kitchen.png",
+        image: "/gallery-kitchen.webp",
         title: "Modern Kitchen Transformation",
         category: "Full Remodel",
         description: "A complete kitchen overhaul featuring custom white cabinetry, premium granite finishes, and a modern open-concept layout."
     },
     {
-        image: "/kitchen-after-2.jpg",
+        image: "/kitchen-after-2.webp",
         title: "Kitchen - Detail & Finish",
         category: "Full Remodel",
         description: "Highlighting the high-end hardware, custom shelving, and meticulous attention to detail in the finished space."
     },
     {
-        image: "/kitchen-during-1.jpg",
+        image: "/kitchen-during-1.webp",
         title: "Living Room Remodel in Progress",
         category: "Full Remodel",
         description: "A look at the professional installation process and utility updates during the peak of this major transformation."
     },
     {
-        image: "/project-kitchen-before-1.jpg",
+        image: "/project-kitchen-before-1.webp",
         title: "Kitchen - Before",
         category: "Full Remodel",
         description: "The original state of the kitchen, showcasing the dramatic improvement in functionality and style."
     },
     {
-        image: "/bathroom-after-1.jpg",
+        image: "/bathroom-after-1.webp",
         title: "Bedroom Refresh",
         category: "Remodeling",
         description: "From dated carpet to modern flooring and fresh paint, this bedroom was completely revitalized for a cozy, premium feel."
     },
     {
-        image: "/project-bedroom-before-1.jpg",
+        image: "/project-bedroom-before-1.webp",
         title: "Bedroom - Before",
         category: "Remodeling",
         description: "Initial state of the bedroom prior to our team stepping in to modernize the space."
     },
     {
-        image: "/living-after-1.jpg",
+        image: "/living-after-1.webp",
         title: "Living Room Floor Update",
         category: "Flooring",
         description: "Installation of high-durability modern flooring that completely changes the aesthetic and feel of the main living area."
     },
     {
-        image: "/gallery-bathroom.png",
+        image: "/gallery-bathroom.webp",
         title: "Bathroom Modernization",
         category: "Bathroom",
         description: "A sleek, clean bathroom update featuring new tiling and fixtures for a professional finish."
     },
     {
-        image: "/framing-1.jpg",
+        image: "/framing-1.webp",
         title: "Structural Framing",
         category: "Additions",
         description: "Professional structural framing for a new home addition, highlighting our expert carpentry work."
@@ -67,11 +67,12 @@ const GalleryPage = () => {
                 title="Project Gallery | BrownBoot Repairs & Remodeling"
                 description="Explore our portfolio of high-end home remodeling projects across Westmoreland County, including kitchens, bathrooms, and custom basements."
                 keywords="Home Remodeling Gallery, Kitchen Photos, Bathroom Renovation Portfolio, Custom Carpentry Showcase"
+                canonical="https://www.brownbootrr.com/gallery"
             />
 
             {/* Hero Section */}
             <section className="relative py-20 bg-slate-950 overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/gallery-kitchen.png')] bg-cover bg-center opacity-20"></div>
+                <div className="absolute inset-0 bg-[url('/gallery-kitchen.webp')] bg-cover bg-center opacity-20"></div>
                 <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950"></div>
 
                 <div className="container mx-auto px-4 relative z-10 text-center">
@@ -110,6 +111,9 @@ const GalleryPage = () => {
                                     <img
                                         src={project.image}
                                         alt={project.title}
+                                        width={800}
+                                        height={600}
+                                        loading="lazy"
                                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
@@ -133,7 +137,7 @@ const GalleryPage = () => {
                                         </div>
                                         <Link
                                             to="/contact"
-                                            className="text-primary font-bold text-sm hover:underline"
+                                            className="text-link font-bold text-sm hover:underline"
                                         >
                                             Inquire Project
                                         </Link>

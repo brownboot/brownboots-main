@@ -12,6 +12,7 @@ const AboutPage = () => {
                 title="About Kyle Stack & BrownBoot | Trusted Westmoreland County Remodeler"
                 description="Meet Kyle Stack, founder of BrownBoot Repairs & Remodeling. Discover our local roots in Manor, PA and our commitment to quality craftsmanship and integrity."
                 keywords="Kyle Stack, BrownBoot Repairs, Westmoreland County Remodeler, Manor PA Contractor, Honest Home Remodeling"
+                canonical="https://www.brownbootrr.com/about"
             />
 
             {/* Hero Section */}
@@ -54,8 +55,11 @@ const AboutPage = () => {
                         >
                             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-slate-100 border-8 border-white group">
                                 <img
-                                    src="/about-kyle.jpg"
+                                    src="/about-kyle.webp"
                                     alt="Kyle Stack - Founder of BrownBoot"
+                                    width={509}
+                                    height={529}
+                                    loading="lazy"
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
                             </div>

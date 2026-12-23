@@ -20,8 +20,10 @@ const QuotePage = () => {
                 <div className="absolute inset-0 z-0">
                     <div className="absolute inset-0 bg-slate-950/80 z-10" />
                     <img
-                        src="/hero-home-v3.jpg"
-                        alt="Luxury Remodeling"
+                        src="/hero-home-v3.webp"
+                        alt="Finished residential interior remodeled by BrownBoot"
+                        width={768}
+                        height={1024}
                         className="absolute inset-0 w-full h-full object-cover opacity-30"
                     />
                     <div className="absolute inset-0 opacity-20 pointer-events-none z-10">
@@ -42,7 +44,7 @@ const QuotePage = () => {
                             Let's Build It <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-primary italic">Together.</span>
                         </h1>
                         <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
-                            Answer 5 quick questions and we'll send you our exclusive homeowner's guide to adding value when you remodel.
+                            Tell us about the project and we'll follow up with a visit and a clear quote.
                         </p>
                     </motion.div>
                 </div>

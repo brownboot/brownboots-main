@@ -9,7 +9,7 @@ const FlooringInstallation = () => {
                 seoKeywords: "Flooring Installation Manor PA, LVP Installation Westmoreland County, Hardwood Floor Installation, Laminate Flooring Irwin PA, Floor Replacement",
                 canonical: "https://www.brownbootrr.com/services/flooring-installation",
                 schemaName: "Flooring Installation",
-                heroImage: "/living-after-1.jpg",
+                heroImage: "/living-after-1.webp",
                 heroImageAlt: "Living room with dark wood-look flooring",
                 heroTitle: "Flooring Installation for the",
                 heroAccent: "Way Your Home Gets Used.",

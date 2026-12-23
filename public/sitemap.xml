@@ -34,6 +34,9 @@
     <loc>https://www.brownbootrr.com/locations</loc>
   </url>
   <url>
+    <loc>https://www.brownbootrr.com/locations/manor</loc>
+  </url>
+  <url>
     <loc>https://www.brownbootrr.com/locations/irwin</loc>
   </url>
   <url>
@@ -71,8 +74,5 @@
   </url>
   <url>
     <loc>https://www.brownbootrr.com/quote</loc>
-  </url>
-  <url>
-    <loc>https://www.brownbootrr.com/investment-guide</loc>
   </url>
 </urlset>

@@ -9,11 +9,12 @@ import { Particles } from '../components/effects/Particles';
 import { LightBeams } from '../components/effects/LightBeams';
 
 const locationsData = [
+    { name: "Manor, PA", slug: "manor", lat: 40.3345, lng: -79.6703 },
     { name: "Irwin, PA", slug: "irwin", lat: 40.3340, lng: -79.7028 },
     { name: "Greensburg, PA", slug: "greensburg", lat: 40.3015, lng: -79.5389 },
     { name: "Murrysville, PA", slug: "murrysville", lat: 40.4212, lng: -79.6875 },
     { name: "Export, PA", slug: "export", lat: 40.4187, lng: -79.6209 },
-    { name: "North Huntington, PA", slug: "north-huntingdon", lat: 40.3473, lng: -79.7428 },
+    { name: "North Huntingdon, PA", slug: "north-huntingdon", lat: 40.3473, lng: -79.7428 },
     { name: "Jeannette, PA", slug: "jeannette", lat: 40.3281, lng: -79.6153 },
 ];
 
@@ -85,8 +86,9 @@ const LocationsPage = () => {
         <div className="pb-16">
             <SEO
                 title="Service Areas | BrownBoot Repairs & Remodeling"
-                description="Proudly serving Westmoreland County, PA. Discover the BrownBoot difference in Irwin, Greensburg, Murrysville, and surrounding communities."
-                keywords="Remodeling Service Areas, Irwin PA Remodeler, Greensburg Contractor, Murrysville Home Improvement"
+                description="Proudly serving Westmoreland County, PA. Discover the BrownBoot difference in Manor, Irwin, Greensburg, Murrysville, and surrounding communities."
+                keywords="Remodeling Service Areas, Manor PA Remodeler, Irwin PA Remodeler, Greensburg Contractor, Murrysville Home Improvement"
+                canonical="https://www.brownbootrr.com/locations"
             />
 
             {/* Hero Section */}
@@ -228,7 +230,7 @@ const LocationsPage = () => {
                                         </button>
                                         <Link
                                             to={`/locations/${loc.slug}`}
-                                            className="text-primary text-sm font-bold flex items-center gap-2 px-6 py-2 hover:translate-x-1 transition-transform"
+                                            className="text-link text-sm font-bold flex items-center gap-2 px-6 py-2 hover:translate-x-1 transition-transform"
                                         >
                                             View Local Expert Guide <ArrowRight className="w-4 h-4" />
                                         </Link>
@@ -237,7 +239,7 @@ const LocationsPage = () => {
                             </div>
                             <div className="mt-8 p-6 bg-white rounded-2xl border border-slate-100 shadow-sm italic text-slate-600 text-sm text-center">
                                 Don't see your town? We occasionally travel beyond our primary radius for specialized remodeling projects.
-                                <a href="tel:724-995-3320" className="text-primary font-bold ml-1 hover:underline">Inquire here →</a>
+                                <a href="tel:724-995-3320" className="text-link font-bold ml-1 hover:underline">Inquire here →</a>
                             </div>
                         </div>
 
