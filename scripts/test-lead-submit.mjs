@@ -95,18 +95,26 @@ const quoteLead = {
   email: "jane@example.com",
   phone: "(724) 555-0100",
   projectType: "tile",
-  budget: "10k-25k",
+  description: "Replace the hall bath floor tile.",
+  street: "115 McMahon Dr.",
+  budget: "not-sure",
   timeline: "asap",
   city: "Manor",
   zip: "15665",
+  heardAbout: "Neighbor referral",
+  photoCount: 2,
 };
 
 assert.equal(buildLeadTitle(quoteLead), "Quote: Tile Installation");
 assert.match(buildLeadDetails(quoteLead), /Project type: Tile Installation/);
-assert.match(buildLeadDetails(quoteLead), /Budget: \$10,000 - \$25,000/);
+assert.match(buildLeadDetails(quoteLead), /Project description: Replace the hall bath floor tile\./);
+assert.match(buildLeadDetails(quoteLead), /Street: 115 McMahon Dr\./);
+assert.match(buildLeadDetails(quoteLead), /Budget: Not sure yet/);
 assert.match(buildLeadDetails(quoteLead), /Timeline: As Soon As Possible/);
 assert.match(buildLeadDetails(quoteLead), /City: Manor/);
 assert.match(buildLeadDetails(quoteLead), /Zip: 15665/);
+assert.match(buildLeadDetails(quoteLead), /Heard about us: Neighbor referral/);
+assert.match(buildLeadDetails(quoteLead), /Photos selected on the website form: 2\. Images were not attached\./);
 
 resetJobberTokenCache();
 delete process.env.JOBBER_CLIENT_ID;
@@ -183,6 +191,8 @@ await withMock(async (url, options = {}) => {
     assert.equal(parsed.variables.input.clientId, "client-1");
     assert.equal(parsed.variables.input.title, "Quote: Tile Installation");
     assert.match(parsed.variables.input.assessment.instructions, /jane@example.com/);
+    assert.match(parsed.variables.input.assessment.instructions, /Street: 115 McMahon Dr\./);
+    assert.match(parsed.variables.input.assessment.instructions, /Images were not attached/);
     return jsonResponse(200, {
       data: {
         requestCreate: {

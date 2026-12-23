@@ -44,7 +44,7 @@ const QuotePage = () => {
                             Let's Build It <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-primary italic">Together.</span>
                         </h1>
                         <p className="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
-                            Answer 5 quick questions and we'll follow up with a visit and a clear quote.
+                            Tell us about the project and we'll follow up with a visit and a clear quote.
                         </p>
                     </motion.div>
                 </div>

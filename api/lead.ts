@@ -23,6 +23,11 @@ function asTrimmedString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function asPhotoCount(value: unknown): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(5, Math.floor(value)));
+}
+
 function isHoneypotFilled(value: unknown): boolean {
   return asTrimmedString(value).length > 0;
 }
@@ -46,10 +51,14 @@ export async function POST(request: Request): Promise<Response> {
     email: asTrimmedString(body.email),
     phone: asTrimmedString(body.phone),
     projectType: asTrimmedString(body.projectType),
+    description: asTrimmedString(body.description),
+    street: asTrimmedString(body.street),
     budget: asTrimmedString(body.budget),
     timeline: asTrimmedString(body.timeline),
     city: asTrimmedString(body.city),
     zip: asTrimmedString(body.zip),
+    heardAbout: asTrimmedString(body.heardAbout),
+    photoCount: asPhotoCount(body.photoCount),
   };
 
   if (!lead.name || !lead.email || !lead.phone) {

@@ -8,10 +8,14 @@ export type LeadPayload = {
   email: string;
   phone: string;
   projectType: string;
+  description: string;
+  street: string;
   budget: string;
   timeline: string;
   city: string;
   zip: string;
+  heardAbout: string;
+  photoCount: number;
 };
 
 type JobberCredentials = {
@@ -64,6 +68,7 @@ const BUDGET_LABELS: Record<string, string> = {
   "50k-100k": "$50,000 - $100,000",
   "over-50k": "$50,000+",
   "over-100k": "Over $100,000",
+  "not-sure": "Not sure yet",
 };
 
 const TIMELINE_LABELS: Record<string, string> = {
@@ -143,17 +148,29 @@ export function buildLeadDetails(lead: LeadPayload): string {
   if (lead.projectType) {
     lines.push(`Project type: ${labelFor(PROJECT_LABELS, lead.projectType)}`);
   }
-  if (lead.budget) {
-    lines.push(`Budget: ${labelFor(BUDGET_LABELS, lead.budget)}`);
+  if (lead.description) {
+    lines.push(`Project description: ${lead.description}`);
   }
-  if (lead.timeline) {
-    lines.push(`Timeline: ${labelFor(TIMELINE_LABELS, lead.timeline)}`);
+  if (lead.street) {
+    lines.push(`Street: ${lead.street}`);
   }
   if (lead.city) {
     lines.push(`City: ${lead.city}`);
   }
   if (lead.zip) {
     lines.push(`Zip: ${lead.zip}`);
+  }
+  if (lead.timeline) {
+    lines.push(`Timeline: ${labelFor(TIMELINE_LABELS, lead.timeline)}`);
+  }
+  if (lead.budget) {
+    lines.push(`Budget: ${labelFor(BUDGET_LABELS, lead.budget)}`);
+  }
+  if (lead.heardAbout) {
+    lines.push(`Heard about us: ${lead.heardAbout}`);
+  }
+  if (lead.photoCount > 0) {
+    lines.push(`Photos selected on the website form: ${lead.photoCount}. Images were not attached.`);
   }
 
   return lines.join("\n");

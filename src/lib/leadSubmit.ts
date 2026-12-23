@@ -10,10 +10,14 @@ export type LeadSubmitPayload = {
   email?: string;
   phone?: string;
   projectType?: string;
+  description?: string;
+  street?: string;
   budget?: string;
   timeline?: string;
   city?: string;
   zip?: string;
+  heardAbout?: string;
+  photoCount?: number;
 };
 
 export async function submitLead(payload: LeadSubmitPayload): Promise<boolean> {
