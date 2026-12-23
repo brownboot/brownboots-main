@@ -21,11 +21,11 @@ export function Footer() {
               Trusted by Westmoreland County homeowners. Built to last. We bring quality craftsmanship to every project.
             </p>
             <div className="flex gap-4">
-              <a href="https://www.facebook.com/brownbootrr" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-                <Facebook className="w-5 h-5" />
+              <a href="https://www.facebook.com/brownbootrr" target="_blank" rel="noopener noreferrer" aria-label="BrownBoot on Facebook" className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                <Facebook className="w-5 h-5" aria-hidden="true" />
               </a>
-              <a href="https://www.instagram.com/brownbootrr/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
-                <Instagram className="w-5 h-5" />
+              <a href="https://www.instagram.com/brownbootrr/" target="_blank" rel="noopener noreferrer" aria-label="BrownBoot on Instagram" className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                <Instagram className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
           </div>

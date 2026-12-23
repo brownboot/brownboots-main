@@ -10,6 +10,9 @@ import {
     Construction,
     Layout,
     DoorOpen,
+    Grid3x3,
+    Layers,
+    Wrench,
     Plus,
     DollarSign,
     Clock,
@@ -21,6 +24,7 @@ import {
 } from 'lucide-react';
 import { submitToFormSubmit } from '../../lib/formSubmit';
 import { FormSubmitError } from '../shared/FormSubmitError';
+import { HoneypotField, isHoneypotTriggered } from '../shared/HoneypotField';
 
 const steps = [
     {
@@ -33,6 +37,9 @@ const steps = [
             { value: 'basement', label: 'Basement Remodeling', icon: <Construction className="w-6 h-6" /> },
             { value: 'trim', label: 'Trim Carpentry', icon: <Layout className="w-6 h-6" /> },
             { value: 'windows-doors', label: 'Windows & Doors', icon: <DoorOpen className="w-6 h-6" /> },
+            { value: 'tile', label: 'Tile Installation', icon: <Grid3x3 className="w-6 h-6" /> },
+            { value: 'flooring', label: 'Flooring Installation', icon: <Layers className="w-6 h-6" /> },
+            { value: 'handyman', label: 'Handyman Services', icon: <Wrench className="w-6 h-6" /> },
             { value: 'other', label: 'Something Else', icon: <Plus className="w-6 h-6" /> },
         ]
     },
@@ -88,6 +95,7 @@ export const QuoteFunnel = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [submitError, setSubmitError] = useState(false);
+    const [honeypot, setHoneypot] = useState('');
 
     const handleSelect = (fieldId, value) => {
         setFormData(prev => ({ ...prev, [fieldId]: value }));
@@ -103,8 +111,14 @@ export const QuoteFunnel = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setLoading(true);
         setSubmitError(false);
+
+        if (isHoneypotTriggered(honeypot)) {
+            setIsSubmitted(true);
+            return;
+        }
+
+        setLoading(true);
 
         try {
             const submissionData = {
@@ -198,7 +212,14 @@ export const QuoteFunnel = () => {
                     <p className="text-xl text-slate-500 mb-10 leading-relaxed">{step.subtitle}</p>
 
                     {step.isInput ? (
-                        <form onSubmit={currentStep === steps.length - 1 ? handleSubmit : handleNext} className="space-y-6">
+                        <form onSubmit={currentStep === steps.length - 1 ? handleSubmit : handleNext} className="relative space-y-6">
+                            {currentStep === steps.length - 1 && (
+                                <HoneypotField
+                                    id="quote-company-website"
+                                    value={honeypot}
+                                    onChange={setHoneypot}
+                                />
+                            )}
                             {step.fields.map((field) => (
                                 <div key={field.name} className="relative">
                                     <div className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">

@@ -20,6 +20,7 @@ import {
 import SEO from '../components/SEO';
 import { submitToFormSubmit } from '../lib/formSubmit';
 import { FormSubmitError } from '../components/shared/FormSubmitError';
+import { HoneypotField, isHoneypotTriggered } from '../components/shared/HoneypotField';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
 import { Particles } from '../components/effects/Particles';
 import { LightBeams } from '../components/effects/LightBeams';
@@ -73,6 +74,7 @@ const InvestmentGuidePage = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [submitError, setSubmitError] = useState(false);
+    const [honeypot, setHoneypot] = useState('');
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -83,8 +85,15 @@ const InvestmentGuidePage = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setLoading(true);
         setSubmitError(false);
+
+        if (isHoneypotTriggered(honeypot)) {
+            setIsSubmitted(true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        setLoading(true);
 
         try {
             const submissionData = {
@@ -381,7 +390,12 @@ const InvestmentGuidePage = () => {
                                     <p className="text-slate-500 font-medium">Get the 2026 Guide Sent Directly to You</p>
                                 </div>
 
-                                <form onSubmit={handleSubmit} className="space-y-6">
+                                <form onSubmit={handleSubmit} className="relative space-y-6">
+                                    <HoneypotField
+                                        id="guide-company-website"
+                                        value={honeypot}
+                                        onChange={setHoneypot}
+                                    />
                                     <div className="relative group">
                                         <div className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">
                                             <User className="w-5 h-5" />

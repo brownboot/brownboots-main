@@ -44,7 +44,7 @@ const Murrysville = () => {
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Murrysville's local remodeling experts. Specializing in high-end transformations for Franklin Regional area homeowners.`}
                 image="/logo-primary.png"
-                url={`https://brownbootrr.com/locations/murrysville`}
+                url={`https://www.brownbootrr.com/locations/murrysville`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
                 geo={{ latitude: 40.4212, longitude: -79.6875 }}

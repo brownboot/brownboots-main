@@ -25,14 +25,14 @@ const steps = [
         description: "We help you pick finishes and handle the logistics. From material samples to local permits, we set the stage for a perfect build.",
         icon: <PencilRuler className="w-8 h-8" />,
         image: "/process-3-v2.jpg",
-        details: ["Material source assistance", "Structural reviews", "Local permit filing", "Project schedule finalization"]
+        details: ["Material source assistance", "Finish and layout review", "Local permit filing", "Project schedule finalization"]
     },
     {
         name: "Precision Construction",
         description: "Our team brings your vision to life with precision and respect for your home. We maintain a clean, safe job site throughout the build.",
         icon: <HardHat className="w-8 h-8" />,
         image: "/process-4-v3.jpg",
-        details: ["Skilled craftsmanship", "Daily clean-up", "Progress updates", "Structural integrity focus"]
+        details: ["Skilled craftsmanship", "Daily clean-up", "Progress updates", "Careful finish and repair work"]
     },
     {
         name: "Final Walkthrough",
