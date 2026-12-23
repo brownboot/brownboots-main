@@ -74,7 +74,7 @@ export function Footer() {
               Fully licensed and insured for your peace of mind.
             </p>
             <div className="inline-block px-4 py-2 bg-slate-900 rounded-lg border border-slate-800 text-sm font-mono">
-              PA Contractor #029340
+              PA Contractor #PA212347
             </div>
           </div>
         </div>
