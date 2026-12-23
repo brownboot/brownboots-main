@@ -34,12 +34,22 @@ export function Hero() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 backdrop-blur-md mb-6">
-              <Star className="w-4 h-4 text-primary fill-primary" />
-              <span className="text-primary font-bold text-sm uppercase tracking-wider">
-                #1 Rated in Westmoreland County
+            <a
+              href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x49210100b21ffb4f:0x5ef8d0448fb312b9"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Rated 5.0 on Google, view our Google listing"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 backdrop-blur-md mb-6 hover:bg-primary/30 transition-colors"
+            >
+              <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star key={index} className="w-4 h-4 text-primary fill-primary" />
+                ))}
               </span>
-            </div>
+              <span className="text-primary font-bold text-sm tracking-wider">
+                5.0 on Google
+              </span>
+            </a>
 
             <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight tracking-tighter">
               Precision Repairs. <br />
