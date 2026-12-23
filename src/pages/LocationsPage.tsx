@@ -14,7 +14,7 @@ const locationsData = [
     { name: "Greensburg, PA", slug: "greensburg", lat: 40.3015, lng: -79.5389 },
     { name: "Murrysville, PA", slug: "murrysville", lat: 40.4212, lng: -79.6875 },
     { name: "Export, PA", slug: "export", lat: 40.4187, lng: -79.6209 },
-    { name: "North Huntington, PA", slug: "north-huntingdon", lat: 40.3473, lng: -79.7428 },
+    { name: "North Huntingdon, PA", slug: "north-huntingdon", lat: 40.3473, lng: -79.7428 },
     { name: "Jeannette, PA", slug: "jeannette", lat: 40.3281, lng: -79.6153 },
 ];
 

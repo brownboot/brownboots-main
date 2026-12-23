@@ -163,9 +163,9 @@ const ContactPage = () => {
                         <span>Irwin</span>
                         <span>Greensburg</span>
                         <span>Murrysville</span>
-                        <span>North Huntington</span>
+                        <span>North Huntingdon</span>
                         <span>Export</span>
-                        <span>Jeanette</span>
+                        <span>Jeannette</span>
                     </div>
                 </div>
             </section>

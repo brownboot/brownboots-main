@@ -8,8 +8,8 @@ const locations = [
   { name: "Greensburg, PA", lat: 40.3015, lng: -79.5389 },
   { name: "Murrysville, PA", lat: 40.4212, lng: -79.6875 },
   { name: "Export, PA", lat: 40.4187, lng: -79.6209 },
-  { name: "North Huntington, PA", lat: 40.3473, lng: -79.7428 },
-  { name: "Jeanette, PA", lat: 40.3281, lng: -79.6153 },
+  { name: "North Huntingdon, PA", lat: 40.3473, lng: -79.7428 },
+  { name: "Jeannette, PA", lat: 40.3281, lng: -79.6153 },
 ];
 
 export function Locations() {
