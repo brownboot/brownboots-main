@@ -4,26 +4,29 @@ import {
   CONTACT_PHONE_TEL,
   SITE_ORIGIN,
 } from "../../lib/site";
+import {
+  BUSINESS_ADDRESS,
+  BUSINESS_ID,
+  BUSINESS_NAME,
+  BUSINESS_URL,
+} from "../../lib/seo";
 
 const HomeBusinessSchema = () => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
-    name: "BrownBoot Repairs & Remodeling",
+    "@id": BUSINESS_ID,
+    name: BUSINESS_NAME,
     description:
       "Owner-operated residential remodeling and repair company based in Manor, PA. Tile installation, bathroom remodeling, flooring, basements, kitchens, interior carpentry, and select handyman services across Westmoreland County.",
-    url: `${SITE_ORIGIN}/`,
+    url: BUSINESS_URL,
     image: `${SITE_ORIGIN}/og-image.jpg`,
     logo: `${SITE_ORIGIN}/logo-primary.webp`,
     telephone: CONTACT_PHONE_TEL,
     email: CONTACT_EMAIL,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "115 McMahon Dr.",
-      addressLocality: "Manor",
-      addressRegion: "PA",
-      postalCode: "15665",
-      addressCountry: "US",
+      ...BUSINESS_ADDRESS,
     },
     areaServed: [
       { "@type": "City", name: "Manor" },

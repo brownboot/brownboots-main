@@ -13,8 +13,8 @@ export function Footer() {
               <img
                 src="/logo-primary.webp"
                 alt="BrownBoot Logo"
-                width={1024}
-                height={916}
+                width={179}
+                height={160}
                 loading="lazy"
                 className="h-20 w-auto"
               />

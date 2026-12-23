@@ -7,6 +7,7 @@ import LocationHero from '../../components/locations/LocationHero';
 import LocalMap from '../../components/locations/LocalMap';
 import ServiceFAQ from '../../components/shared/ServiceFAQ';
 import RelatedProjects from '../../components/locations/RelatedProjects';
+import TownServices from '../../components/locations/TownServices';
 import SEO from '../../components/SEO';
 
 const Murrysville = () => {
@@ -16,15 +17,15 @@ const Murrysville = () => {
     const faqs = [
         {
             question: `How does the building permit process work in ${city} Municipality?`,
-            answer: `Murrysville is a Home Rule Municipality with its own specific unified development code. We coordinate closely with the municipal building department to ensure all additions, basement finishing, and major structural changes meet their rigorous local standards.`
+            answer: `Murrysville is a Home Rule Municipality with its own unified development code. We coordinate with the municipal building department when a bathroom, basement, kitchen, or flooring project needs a permit.`
         },
         {
             question: `Which neighborhoods in Murrysville do you serve?`,
             answer: `We serve all of Murrysville, from established neighborhoods like Franklin Estates and Murrysville Heights to newer developments like Blackthorne Estates and Siena Ridge.`
         },
         {
-            question: `How do you handle foundations on the hilly terrain of the Franklin Regional area?`,
-            answer: `The terrain in neighborhoods like Sardis Road or the slopes near the Tree Sign requires specific engineering. We utilize debris-free backfill and engineered drainage to account for the local silt loam and the elevation changes common in Murrysville.`
+            question: `How do you handle basement and flooring work on the hilly terrain of the Franklin Regional area?`,
+            answer: `Neighborhoods like Sardis Road or the slopes near the Tree Sign often have lower levels that see moisture and uneven floors. We look at those conditions before basement finishing, flooring, or tile work, then quote the remodel that fits the house.`
         },
         {
             question: `Are you a registered contractor for WPJWA and MAWC?`,
@@ -36,19 +37,14 @@ const Murrysville = () => {
         <>
             <SEO
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
-                description={`Premium home remodeling in ${fullCity}. Specializing in luxury kitchens, master baths, and custom home transformations throughout the Norwin area.`}
+                description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Murrysville, PA, for homes throughout the Franklin Regional area.`}
                 keywords={`Murrysville PA Remodeling, Home Repair Murrysville, Kitchen Remodel Murrysville PA, Bathroom Renovation Murrysville, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/murrysville"
             />
 
             <LocationSchema
-                name={`BrownBoot Repairs & Remodeling - ${city}`}
-                description={`Murrysville's local remodeling experts. Specializing in high-end transformations for Franklin Regional area homeowners.`}
-                image="/logo-primary.webp"
+                description={`Residential remodeling and repair for Murrysville homeowners, including tile, bathrooms, flooring, basements, kitchens, and finish carpentry.`}
                 url={`https://www.brownbootrr.com/locations/murrysville`}
-                telephone="724-995-3320"
-                address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
-                geo={{ latitude: 40.4212, longitude: -79.6875 }}
                 areaServed={[{ name: city, wikidataId: "Q1017387" }]}
                 hasMap="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24345.8436402434!2d-79.6875!3d40.4212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834db9f79391ab1%3A0x6337a5be893c52e1!2sMurrysville%2C%20PA!5e0!3m2!1sen!2sus!4v1709920000000!5m2!1sen!2sus"
             />
@@ -59,6 +55,8 @@ const Murrysville = () => {
             />
 
             <RelatedProjects city={city} />
+
+            <TownServices city={city} />
 
             {/* Hyper-Local Advantage Section */}
             <section className="py-24 bg-white">
@@ -74,13 +72,13 @@ const Murrysville = () => {
                                 Deep Roots in the <span className="text-primary">Franklin Regional Area</span>
                             </h2>
                             <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                                Murrysville's unique "Home Rule" municipality status and hilly topography demand a contractor with specialized local knowledge. From the spacious plans of <strong>Franklin Estates</strong> to the wooded slopes of <strong>Murrysville Heights</strong>, we understand the specific engineering and zoning requirements of our community.
+                                Murrysville homes range from the spacious plans of <strong>Franklin Estates</strong> to the wooded lots of <strong>Murrysville Heights</strong>. We plan tile, bath, floor, basement, and kitchen work around the house you have, including lower levels that need a dry, finished room.
                             </p>
 
                             <div className="space-y-4 mb-8">
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <span>Hilly Topography & Slab Engineering Specialist</span>
+                                    <span>Tile, baths, floors, basements, and kitchens</span>
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />

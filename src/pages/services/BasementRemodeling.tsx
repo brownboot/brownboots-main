@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { Home, CheckCircle2, ArrowRight, Calendar, ClipboardCheck, PencilRuler, HardHat, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import ServiceSchema from '../../components/seo/ServiceSchema';
+import RelatedLinks from '../../components/services/RelatedLinks';
 import { AnimatedGradient } from '../../components/effects/AnimatedGradient';
 import { Particles } from '../../components/effects/Particles';
 import { LightBeams } from '../../components/effects/LightBeams';
@@ -10,10 +12,16 @@ const BasementRemodeling = () => {
     return (
         <div className="bg-white">
             <SEO
-                title="Basement Remodeling Irwin PA | Finished Basements"
+                title="Basement Remodeling Manor PA | Finished Basements"
                 description="Unlock your home's potential. We specialize in turning Westmoreland County basements into beautiful living areas, home offices, and guest suites."
-                keywords="Basement Remodeling Irwin, Finished Basements Greensburg, Lower Level Renovations PA, Basement Finishing Westmoreland County"
+                keywords="Basement Remodeling Manor PA, Finished Basements Greensburg, Lower Level Renovations PA, Basement Finishing Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/basement-remodeling"
+            />
+            <ServiceSchema
+                name="Basement Remodeling"
+                description="Unlock your home's potential. We specialize in turning Westmoreland County basements into beautiful living areas, home offices, and guest suites."
+                url="https://www.brownbootrr.com/services/basement-remodeling"
+                image="/gallery-basement.webp"
             />
 
             {/* Hero Section */}
@@ -179,6 +187,8 @@ const BasementRemodeling = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedLinks servicePath="/services/basement-remodeling" />
 
             {/* CTA Section */}
             <section className="py-24 bg-white">

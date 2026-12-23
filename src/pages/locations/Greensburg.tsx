@@ -7,6 +7,7 @@ import LocationHero from '../../components/locations/LocationHero';
 import LocalMap from '../../components/locations/LocalMap';
 import ServiceFAQ from '../../components/shared/ServiceFAQ';
 import RelatedProjects from '../../components/locations/RelatedProjects';
+import TownServices from '../../components/locations/TownServices';
 import SEO from '../../components/SEO';
 
 const Greensburg = () => {
@@ -23,8 +24,8 @@ const Greensburg = () => {
             answer: `The City of Greensburg (and neighboring Southwest/South Greensburg) has specific zoning and building permit processes. We handle all documentation and coordination with the city's planning department to ensure your project complies with all local ordinances.`
         },
         {
-            question: `How does the local silty clay loam soil affect my home addition?`,
-            answer: `The Guernsey-Culleoka-Weikert soil association in the Greensburg area, particularly in hilly neighborhoods like Hilltop or near the Country Club, can be prone to specific drainage challenges. We design our footings and foundation water management to account for these silty clay compositions.`
+            question: `How does the local silty clay loam soil affect a basement or flooring project?`,
+            answer: `The Guernsey-Culleoka-Weikert soil association in the Greensburg area, particularly in hilly neighborhoods like Hilltop or near the Country Club, can bring moisture into lower levels. We look at that before basement finishing, flooring, or tile work so the finished room has a sound, dry base.`
         },
         {
             question: `Are you a registered contractor for the MAWC service area?`,
@@ -36,19 +37,14 @@ const Greensburg = () => {
         <>
             <SEO
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
-                description={`Premium home remodeling in ${fullCity}. Careful craftsmanship for historic homes and new developments across the Westmoreland area.`}
+                description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Greensburg, PA, for historic homes and established Westmoreland neighborhoods.`}
                 keywords={`Greensburg PA Remodeling, Home Repair Greensburg, Kitchen Remodel Greensburg PA, Bathroom Renovation Greensburg, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/greensburg"
             />
 
             <LocationSchema
-                name={`BrownBoot Repairs & Remodeling - ${city}`}
-                description={`Greensburg's local remodeling experts. Specializing in high-end kitchen and bath transformations for homeowners in the County Seat.`}
-                image="/logo-primary.webp"
+                description={`Residential remodeling and repair for Greensburg homeowners, including tile, bathrooms, flooring, basements, kitchens, and finish carpentry.`}
                 url={`https://www.brownbootrr.com/locations/greensburg`}
-                telephone="724-995-3320"
-                address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
-                geo={{ latitude: 40.3015, longitude: -79.5389 }}
                 areaServed={[{ name: city, wikidataId: "Q1017387" }]}
                 hasMap="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24345.8436402434!2d-79.5389!3d40.3015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834db9f79391ab1%3A0x6337a5be893c52e1!2sGreensburg%2C%20PA!5e0!3m2!1sen!2sus!4v1709920000000!5m2!1sen!2sus"
             />
@@ -59,6 +55,8 @@ const Greensburg = () => {
             />
 
             <RelatedProjects city={city} />
+
+            <TownServices city={city} />
 
             {/* Hyper-Local Advantage Section */}
             <section className="py-24 bg-white">
@@ -74,7 +72,7 @@ const Greensburg = () => {
                                 Crafting Excellence in the <span className="text-primary">County Seat</span>
                             </h2>
                             <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                                Greensburg's diverse housing stock—from the century-old brick homes of <strong>Academy Hill</strong> to the mid-century plans in <strong>Maplewood Terrace</strong>—requires a contractor with deep regional knowledge. We understand the specific structural challenges of the hilly terrain and the silty clay loam soils that define our local geography.
+                                Greensburg's housing stock runs from the century-old brick homes of <strong>Academy Hill</strong> to the mid-century plans in <strong>Maplewood Terrace</strong>. We plan tile, bath, floor, basement, and kitchen work around those rooms, including the moisture and layout issues that show up in older Westmoreland houses.
                             </p>
 
                             <div className="space-y-4 mb-8">
@@ -84,7 +82,7 @@ const Greensburg = () => {
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <span>Hilly Terrain Foundation Expertise</span>
+                                    <span>Tile, baths, floors, basements, and kitchens</span>
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />

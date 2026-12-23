@@ -7,6 +7,7 @@ import LocationHero from '../../components/locations/LocationHero';
 import LocalMap from '../../components/locations/LocalMap';
 import ServiceFAQ from '../../components/shared/ServiceFAQ';
 import RelatedProjects from '../../components/locations/RelatedProjects';
+import TownServices from '../../components/locations/TownServices';
 import SEO from '../../components/SEO';
 
 const Jeannette = () => {
@@ -16,7 +17,7 @@ const Jeannette = () => {
     const faqs = [
         {
             question: `What building permits are required in the City of ${city}?`,
-            answer: `The City of Jeannette requires building and zoning permits for structural, electrical, and plumbing changes. We coordinate with the city's code enforcement and planning department to ensure all renovations meet the latest PA UCC standards.`
+            answer: `The City of Jeannette requires building and zoning permits for many bathroom, kitchen, basement, electrical, and plumbing changes. We coordinate with the city's code office when the remodel needs that review.`
         },
         {
             question: `Does BrownBoot handle historic home repairs in ${city}?`,
@@ -36,19 +37,14 @@ const Jeannette = () => {
         <>
             <SEO
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
-                description={`Premium home remodeling in ${fullCity}. Transparent pricing and precision craftsmanship for kitchen, bathroom, and basement projects.`}
+                description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Jeannette, PA, from Clay Avenue to Jeannette South and nearby streets.`}
                 keywords={`Jeannette PA Remodeling, Home Repair Jeannette, Kitchen Remodel Jeannette PA, Bathroom Renovation Jeannette, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/jeannette"
             />
 
             <LocationSchema
-                name={`BrownBoot Repairs & Remodeling - ${city}`}
-                description={`Premier home remodeler serving ${fullCity}. Expert in custom kitchen and bath transformations for 'The Glass City' homeowners.`}
-                image="/logo-primary.webp"
+                description={`Residential remodeling and repair for Jeannette homeowners, including tile, bathrooms, flooring, basements, kitchens, and finish carpentry.`}
                 url={`https://www.brownbootrr.com/locations/jeannette`}
-                telephone="724-995-3320"
-                address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
-                geo={{ latitude: 40.3278, longitude: -79.6156 }}
                 areaServed={[{ name: city, wikidataId: "Q1017370" }]}
                 hasMap="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24345.8436402434!2d-79.6156!3d40.3278!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834db9f79391ab1%3A0x6337a5be893c52e1!2sJeannette%2C%20PA!5e0!3m2!1sen!2sus!4v1709920000000!5m2!1sen!2sus"
             />
@@ -59,6 +55,8 @@ const Jeannette = () => {
             />
 
             <RelatedProjects city={city} />
+
+            <TownServices city={city} />
 
             {/* Hyper-Local Advantage Section */}
             <section className="py-24 bg-white">

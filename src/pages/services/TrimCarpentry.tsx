@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { PenTool, CheckCircle2, ArrowRight, Calendar, ClipboardCheck, PencilRuler, HardHat, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import ServiceSchema from '../../components/seo/ServiceSchema';
+import RelatedLinks from '../../components/services/RelatedLinks';
 import { AnimatedGradient } from '../../components/effects/AnimatedGradient';
 import { Particles } from '../../components/effects/Particles';
 import { LightBeams } from '../../components/effects/LightBeams';
@@ -10,10 +12,16 @@ const TrimCarpentry = () => {
     return (
         <div className="bg-white">
             <SEO
-                title="Trim Carpentry & Custom Built-ins | Irwin PA"
+                title="Trim Carpentry & Custom Built-ins | Manor PA"
                 description="Master-class finish carpentry in Westmoreland County. From elegant crown molding to custom library shelving, we add the details that make a home."
-                keywords="Trim Carpentry Irwin, Custom Built-ins Greensburg, Crown Molding Installation PA, Finish Carpentry Westmoreland County"
+                keywords="Trim Carpentry Manor PA, Custom Built-ins Greensburg, Crown Molding Installation PA, Finish Carpentry Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/trim-carpentry"
+            />
+            <ServiceSchema
+                name="Trim Carpentry"
+                description="Master-class finish carpentry in Westmoreland County. From elegant crown molding to custom library shelving, we add the details that make a home."
+                url="https://www.brownbootrr.com/services/trim-carpentry"
+                image="/gallery-trim.webp"
             />
 
             {/* Hero Section */}
@@ -179,6 +187,8 @@ const TrimCarpentry = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedLinks servicePath="/services/trim-carpentry" />
 
             {/* CTA Section */}
             <section className="py-24 bg-white">

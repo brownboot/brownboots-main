@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { Bath, CheckCircle2, ArrowRight, Calendar, ClipboardCheck, PencilRuler, HardHat, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import ServiceSchema from '../../components/seo/ServiceSchema';
+import RelatedLinks from '../../components/services/RelatedLinks';
 import { AnimatedGradient } from '../../components/effects/AnimatedGradient';
 import { Particles } from '../../components/effects/Particles';
 import { LightBeams } from '../../components/effects/LightBeams';
@@ -10,10 +12,16 @@ const BathroomRemodeling = () => {
     return (
         <div className="bg-white">
             <SEO
-                title="Bathroom Remodeling Irwin PA | Luxury Bath Renovations"
+                title="Bathroom Remodeling Manor PA | Luxury Bath Renovations"
                 description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Greensburg and Irwin."
-                keywords="Bathroom Remodeling Irwin, Luxury Bath Renovations Greensburg, Custom Shower Installation, Bathroom Design Westmoreland County"
+                keywords="Bathroom Remodeling Manor PA, Luxury Bath Renovations Greensburg, Custom Shower Installation, Bathroom Design Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/bathroom-remodeling"
+            />
+            <ServiceSchema
+                name="Bathroom Remodeling"
+                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Greensburg and Irwin."
+                url="https://www.brownbootrr.com/services/bathroom-remodeling"
+                image="/gallery-bathroom.webp"
             />
 
             {/* Hero Section */}
@@ -179,6 +187,8 @@ const BathroomRemodeling = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedLinks servicePath="/services/bathroom-remodeling" />
 
             {/* CTA Section */}
             <section className="py-24 bg-white">

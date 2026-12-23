@@ -2,6 +2,8 @@ import { motion } from 'framer-motion';
 import { DoorOpen, CheckCircle2, ArrowRight, Calendar, ClipboardCheck, PencilRuler, HardHat, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import ServiceSchema from '../../components/seo/ServiceSchema';
+import RelatedLinks from '../../components/services/RelatedLinks';
 import { AnimatedGradient } from '../../components/effects/AnimatedGradient';
 import { Particles } from '../../components/effects/Particles';
 import { LightBeams } from '../../components/effects/LightBeams';
@@ -10,10 +12,16 @@ const WindowDoorInstallation = () => {
     return (
         <div className="bg-white">
             <SEO
-                title="Windows & Doors Installation | Irwin PA"
+                title="Windows & Doors Installation | Manor PA"
                 description="Improve your home's curb appeal and energy efficiency. Expert installation of entry doors and replacement windows across Westmoreland County."
-                keywords="Window Installation Irwin, Entry Door Replacement Greensburg, Energy Efficient Windows PA, Door Installation Westmoreland County"
+                keywords="Window Installation Manor PA, Entry Door Replacement Greensburg, Energy Efficient Windows PA, Door Installation Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/windows-doors"
+            />
+            <ServiceSchema
+                name="Windows and Doors Installation"
+                description="Improve your home's curb appeal and energy efficiency. Expert installation of entry doors and replacement windows across Westmoreland County."
+                url="https://www.brownbootrr.com/services/windows-doors"
+                image="/gallery-windows.webp"
             />
 
             {/* Hero Section */}
@@ -179,6 +187,8 @@ const WindowDoorInstallation = () => {
                     </div>
                 </div>
             </section>
+
+            <RelatedLinks servicePath="/services/windows-doors" />
 
             {/* CTA Section */}
             <section className="py-24 bg-white">

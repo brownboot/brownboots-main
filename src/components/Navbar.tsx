@@ -41,8 +41,8 @@ export function Navbar() {
             <img
               src="/logo-navbar.webp"
               alt="BrownBoot Repairs & Remodeling"
-              width={1024}
-              height={274}
+              width={329}
+              height={88}
               className="h-9 lg:h-11 w-auto object-contain transition-transform hover:scale-105"
             />
           </Link>
@@ -148,7 +148,7 @@ export function Navbar() {
             {/* Menu Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 shrink-0">
               <Link to="/" onClick={close}>
-                <img src="/logo-navbar.webp" alt="BrownBoot" width={1024} height={274} className="h-9 w-auto brightness-0 invert" />
+                <img src="/logo-navbar.webp" alt="BrownBoot" width={329} height={88} className="h-9 w-auto brightness-0 invert" />
               </Link>
               <button
                 onClick={close}

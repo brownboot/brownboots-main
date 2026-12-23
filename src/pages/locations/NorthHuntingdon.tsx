@@ -7,6 +7,7 @@ import LocationHero from '../../components/locations/LocationHero';
 import LocalMap from '../../components/locations/LocalMap';
 import ServiceFAQ from '../../components/shared/ServiceFAQ';
 import RelatedProjects from '../../components/locations/RelatedProjects';
+import TownServices from '../../components/locations/TownServices';
 import SEO from '../../components/SEO';
 
 const NorthHuntingdon = () => {
@@ -23,8 +24,8 @@ const NorthHuntingdon = () => {
             answer: `Yes, we have specific experience with custom transformations in developments like Indian Lake Point and the surrounding residential subdivisions. We understand the specific architectural styles and community standards of these newer North Huntingdon communities.`
         },
         {
-            question: `How do you handle soil drainage in neighborhoods like Lincoln Hills or Penns Woods?`,
-            answer: `Much of North Huntingdon sits on the Westmoreland series silt loam. In developments like Lincoln Hills or Penns Woods, managing runoff is critical for structural longevity. Our site preparation includes engineered drainage solutions tailored to this specific local soil terrain.`
+            question: `How do you handle basement and flooring work in neighborhoods like Lincoln Hills or Penns Woods?`,
+            answer: `Much of North Huntingdon sits on the Westmoreland series silt loam. In developments like Lincoln Hills or Penns Woods, lower levels can see moisture. We look at that before basement finishing, flooring, or tile work, then quote the remodel that fits the house.`
         },
         {
             question: `Which Norwin area neighborhoods do you serve?`,
@@ -36,19 +37,14 @@ const NorthHuntingdon = () => {
         <>
             <SEO
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
-                description={`Premium home remodeling in ${fullCity}. Trusted local experts for kitchens, baths, and custom trim work in neighborhoods across North Huntingdon.`}
+                description={`Tile, bathroom, flooring, basement, and kitchen remodeling in North Huntingdon, PA, from Indian Lake Point to Penns Woods and nearby streets.`}
                 keywords={`North Huntingdon PA Remodeling, Home Repair North Huntingdon, Kitchen Remodel North Huntingdon PA, Bathroom Renovation North Huntingdon, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/north-huntingdon"
             />
 
             <LocationSchema
-                name={`BrownBoot Repairs & Remodeling - ${city}`}
-                description={`Premier home remodeler serving ${fullCity}. Specialized in kitchen, bathroom, basement, tile, flooring, and finish carpentry work across the Norwin area.`}
-                image="/logo-primary.webp"
+                description={`Residential remodeling and repair for North Huntingdon homeowners, including tile, bathrooms, flooring, basements, kitchens, and finish carpentry.`}
                 url={`https://www.brownbootrr.com/locations/north-huntingdon`}
-                telephone="724-995-3320"
-                address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
-                geo={{ latitude: 40.3262, longitude: -79.7423 }}
                 areaServed={[{ name: city, wikidataId: "Q1017387" }]}
                 hasMap="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48694.04018243644!2d-79.7423!3d40.3262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834e9e079391ab1%3A0x6337a5be893c52e1!2sNorth%20Huntingdon%2C%20PA!5e0!3m2!1sen!2sus!4v1709920000000!5m2!1sen!2sus"
             />
@@ -59,6 +55,8 @@ const NorthHuntingdon = () => {
             />
 
             <RelatedProjects city={city} />
+
+            <TownServices city={city} />
 
             {/* Hyper-Local Advantage Section */}
             <section className="py-24 bg-white">
@@ -74,7 +72,7 @@ const NorthHuntingdon = () => {
                                 Building Value in the <span className="text-primary">Norwin Corridor</span>
                             </h2>
                             <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                                North Huntingdon's rapid growth has created a demand for high-quality, professional remodeling that respects the architectural integrity of our diverse neighborhoods. From the custom patio homes of <strong>Indian Lake Point</strong> to the established family homes in <strong>Penns Woods</strong>, we bring the expertise required to navigate local township codes and geological conditions.
+                                North Huntingdon neighborhoods run from the patio homes of <strong>Indian Lake Point</strong> to the established family homes in <strong>Penns Woods</strong>. We plan tile, bath, floor, basement, and kitchen work around those rooms, including lower levels that need a dry, finished space.
                             </p>
 
                             <div className="space-y-4 mb-8">
@@ -88,7 +86,7 @@ const NorthHuntingdon = () => {
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <span>Engineered Site Drainage (Westmoreland Soils)</span>
+                                    <span>Tile, baths, floors, basements, and kitchens</span>
                                 </div>
                             </div>
 
