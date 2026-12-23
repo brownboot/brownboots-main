@@ -13,7 +13,7 @@ const TrimCarpentry = () => {
                 title="Trim Carpentry & Custom Built-ins | Irwin PA"
                 description="Master-class finish carpentry in Westmoreland County. From elegant crown molding to custom library shelving, we add the details that make a home."
                 keywords="Trim Carpentry Irwin, Custom Built-ins Greensburg, Crown Molding Installation PA, Finish Carpentry Westmoreland County"
-                canonical="https://brownbootrr.com/services/trim-carpentry"
+                canonical="https://www.brownbootrr.com/services/trim-carpentry"
             />
 
             {/* Hero Section */}

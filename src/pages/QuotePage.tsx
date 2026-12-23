@@ -12,7 +12,7 @@ const QuotePage = () => {
                 title="Get Your Free Remodeling Quote | BrownBoot Repairs & Remodeling"
                 description="Start your Westmoreland County remodeling project today. Get a free, honest quote for kitchens, bathrooms, basements, and more."
                 keywords="Free Remodeling Quote Irwin PA, Home Improvement Estimate Greensburg, Custom Remodeling Quote Westmoreland County"
-                canonical="https://brownbootrr.com/quote"
+                canonical="https://www.brownbootrr.com/quote"
             />
 
             {/* Hero Section */}

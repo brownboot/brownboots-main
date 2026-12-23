@@ -18,6 +18,8 @@ import {
     Users
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import { submitToFormSubmit } from '../lib/formSubmit';
+import { FormSubmitError } from '../components/shared/FormSubmitError';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
 import { Particles } from '../components/effects/Particles';
 import { LightBeams } from '../components/effects/LightBeams';
@@ -70,6 +72,7 @@ const pricingData = [
 const InvestmentGuidePage = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [submitError, setSubmitError] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -81,6 +84,7 @@ const InvestmentGuidePage = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
+        setSubmitError(false);
 
         try {
             const submissionData = {
@@ -89,23 +93,16 @@ const InvestmentGuidePage = () => {
                 _captcha: "false"
             };
 
-            const response = await fetch("https://formsubmit.co/ajax/kyle@brownbootrr.com", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify(submissionData)
-            });
-
-            if (response.ok) {
+            const succeeded = await submitToFormSubmit(submissionData);
+            if (succeeded) {
                 setIsSubmitted(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
-                console.error("Form submission failed");
+                setSubmitError(true);
             }
         } catch (error) {
             console.error(error);
+            setSubmitError(true);
         } finally {
             setLoading(false);
         }
@@ -123,7 +120,7 @@ const InvestmentGuidePage = () => {
                     title="2026 Housing Investment Guide | BrownBoot Repairs & Remodeling"
                     description="Your guide is here. Explore 2026 Westmoreland County remodeling costs and investment ranges."
                     keywords="Home Remodeling Costs Westmoreland County, Kitchen Budget Guide Irwin PA"
-                    canonical="https://brownbootrr.com/investment-guide"
+                    canonical="https://www.brownbootrr.com/investment-guide"
                 />
 
                 {/* Success Header */}
@@ -311,7 +308,7 @@ const InvestmentGuidePage = () => {
                 title="Free Remodeling Budget Guide | 2026 Westmoreland County"
                 description="Don't know where to start with your remodeling budget? Download our free 2026 Home Investment Guide for Westmoreland County homeowners."
                 keywords="Remodeling Budget Guide, Home Investment Irwin PA, Kitchen Remodel Cost Greensburg"
-                canonical="https://brownbootrr.com/investment-guide"
+                canonical="https://www.brownbootrr.com/investment-guide"
             />
 
             {/* Squeeze Hero */}
@@ -452,6 +449,8 @@ const InvestmentGuidePage = () => {
                                             </select>
                                         </div>
                                     </div>
+
+                                    {submitError && <FormSubmitError />}
 
                                     <button
                                         type="submit"

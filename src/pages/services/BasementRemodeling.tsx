@@ -13,7 +13,7 @@ const BasementRemodeling = () => {
                 title="Basement Remodeling Irwin PA | Finished Basements"
                 description="Unlock your home's potential. We specialize in turning Westmoreland County basements into beautiful living areas, home offices, and guest suites."
                 keywords="Basement Remodeling Irwin, Finished Basements Greensburg, Lower Level Renovations PA, Basement Finishing Westmoreland County"
-                canonical="https://brownbootrr.com/services/basement-remodeling"
+                canonical="https://www.brownbootrr.com/services/basement-remodeling"
             />
 
             {/* Hero Section */}

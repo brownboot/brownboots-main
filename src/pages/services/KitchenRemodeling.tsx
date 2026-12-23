@@ -13,7 +13,7 @@ const KitchenRemodeling = () => {
                 title="Kitchen Remodeling Irwin PA | Custom Kitchen Design"
                 description="Elevate your home with Westmoreland County's premier kitchen remodeler. Luxury custom cabinetry, quartz countertops, and modern layouts designed for longevity."
                 keywords="Kitchen Remodeling Irwin, Custom Kitchen Design Greensburg, Modern Kitchen Renovations PA, Kitchen Design Westmoreland County"
-                canonical="https://brownbootrr.com/services/kitchen-remodeling"
+                canonical="https://www.brownbootrr.com/services/kitchen-remodeling"
             />
 
             {/* Hero Section */}

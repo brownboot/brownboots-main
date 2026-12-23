@@ -19,6 +19,8 @@ import {
     Phone,
     ArrowBigRightDash
 } from 'lucide-react';
+import { submitToFormSubmit } from '../../lib/formSubmit';
+import { FormSubmitError } from '../shared/FormSubmitError';
 
 const steps = [
     {
@@ -70,7 +72,7 @@ const steps = [
     {
         id: 'contact',
         title: 'Almost done! Who are we speaking with?',
-        subtitle: 'Your lead magnet will be sent to this email.',
+        subtitle: 'We will use these details to follow up about your quote.',
         isInput: true,
         fields: [
             { name: 'name', placeholder: 'Full Name', icon: <User className="w-6 h-6" />, type: 'text' },
@@ -85,6 +87,7 @@ export const QuoteFunnel = () => {
     const [formData, setFormData] = useState({});
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [submitError, setSubmitError] = useState(false);
 
     const handleSelect = (fieldId, value) => {
         setFormData(prev => ({ ...prev, [fieldId]: value }));
@@ -101,6 +104,7 @@ export const QuoteFunnel = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
+        setSubmitError(false);
 
         try {
             const submissionData = {
@@ -109,22 +113,15 @@ export const QuoteFunnel = () => {
                 _captcha: "false"
             };
 
-            const response = await fetch("https://formsubmit.co/ajax/kyle@brownbootrr.com", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify(submissionData)
-            });
-
-            if (response.ok) {
+            const succeeded = await submitToFormSubmit(submissionData);
+            if (succeeded) {
                 setIsSubmitted(true);
             } else {
-                console.error("Form submission failed");
+                setSubmitError(true);
             }
         } catch (error) {
             console.error(error);
+            setSubmitError(true);
         } finally {
             setLoading(false);
         }
@@ -217,6 +214,9 @@ export const QuoteFunnel = () => {
                                     />
                                 </div>
                             ))}
+                            {submitError && currentStep === steps.length - 1 && (
+                                <FormSubmitError />
+                            )}
                             <div className="flex gap-4 pt-6">
                                 <button
                                     type="button"
