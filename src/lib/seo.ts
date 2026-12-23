@@ -81,11 +81,13 @@ export const RELATED_SERVICES: Record<string, { href: string; label: string }[]>
   "/services/trim-carpentry": [
     { href: "/services/flooring-installation", label: "flooring installation" },
     { href: "/services/kitchen-remodeling", label: "kitchen remodeling" },
-    { href: "/services/windows-doors", label: "window and door installation" },
+    { href: "/services/water-damage-restoration", label: "water damage restoration" },
   ],
-  "/services/windows-doors": [
-    { href: "/services/trim-carpentry", label: "trim carpentry" },
-    { href: "/services/kitchen-remodeling", label: "kitchen remodeling" },
+  "/services/water-damage-restoration": [
+    { href: "/services/flooring-installation", label: "flooring installation" },
+    { href: "/services/tile-installation", label: "tile installation" },
+    { href: "/services/basement-remodeling", label: "basement remodeling" },
+    { href: "/services/handyman-services", label: "handyman services" },
   ],
   "/services/tile-installation": [
     { href: "/services/bathroom-remodeling", label: "bathroom remodeling" },
@@ -110,7 +112,7 @@ export const ROUTE_LABELS: Record<string, string> = {
   "/services/bathroom-remodeling": "Bathroom Remodeling",
   "/services/basement-remodeling": "Basement Remodeling",
   "/services/trim-carpentry": "Trim Carpentry",
-  "/services/windows-doors": "Windows & Doors",
+  "/services/water-damage-restoration": "Water Damage Restoration",
   "/services/tile-installation": "Tile Installation",
   "/services/flooring-installation": "Flooring Installation",
   "/services/handyman-services": "Handyman Services",

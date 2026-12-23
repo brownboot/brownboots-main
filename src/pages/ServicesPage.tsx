@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChefHat, Bath, Box, Scaling, DoorOpen, ArrowRight, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
+import { ChefHat, Bath, Box, Scaling, Droplets, ArrowRight, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
@@ -37,11 +37,11 @@ const ServicesPage = () => {
             features: ["Crown Molding", "Custom Built-ins", "Decorative Trim"]
         },
         {
-            title: "Windows & Door Installation",
-            description: "Improve energy efficiency and curb appeal with precision-installed windows and doors.",
-            icon: DoorOpen,
-            link: "/services/windows-doors",
-            features: ["Energy Efficient Options", "Entry Door Systems", "Expert Sealing"]
+            title: "Water Damage Restoration",
+            description: "Repair and restore rooms after water damage, including drywall, flooring, tile, and finish work.",
+            icon: Droplets,
+            link: "/services/water-damage-restoration",
+            features: ["Drywall Repair", "Flooring & Tile", "Finish Restoration"]
         },
         {
             title: "Tile Installation",
@@ -70,8 +70,8 @@ const ServicesPage = () => {
         <div className="pb-16">
             <SEO
                 title="Our Services | BrownBoot Repairs & Remodeling"
-                description="Explore tile, bathroom, flooring, basement, kitchen, trim, windows, and handyman services from BrownBoot, based in Manor, PA, for Westmoreland County homes."
-                keywords="Home Remodeling Services, Kitchen Remodeling, Bathroom Renovations, Basement Finishing, Trim Carpentry, Window Installation, Tile Installation, Flooring Installation, Handyman Services"
+                description="Explore tile, bathroom, flooring, basement, kitchen, trim, water damage restoration, and handyman services from BrownBoot, based in Manor, PA, for Westmoreland County homes."
+                keywords="Home Remodeling Services, Kitchen Remodeling, Bathroom Renovations, Basement Finishing, Trim Carpentry, Water Damage Restoration, Tile Installation, Flooring Installation, Handyman Services"
                 canonical="https://www.brownbootrr.com/services"
             />
 

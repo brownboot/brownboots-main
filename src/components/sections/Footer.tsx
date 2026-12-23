@@ -60,7 +60,7 @@ export function Footer() {
               <li><Link to="/services/bathroom-remodeling" className="hover:text-white transition-colors">Bathroom Remodeling</Link></li>
               <li><Link to="/services/basement-remodeling" className="hover:text-white transition-colors">Basement Remodeling</Link></li>
               <li><Link to="/services/trim-carpentry" className="hover:text-white transition-colors">Trim Carpentry</Link></li>
-              <li><Link to="/services/windows-doors" className="hover:text-white transition-colors">Windows & Doors</Link></li>
+              <li><Link to="/services/water-damage-restoration" className="hover:text-white transition-colors">Water Damage Restoration</Link></li>
               <li><Link to="/services/tile-installation" className="hover:text-white transition-colors">Tile Installation</Link></li>
               <li><Link to="/services/flooring-installation" className="hover:text-white transition-colors">Flooring Installation</Link></li>
               <li><Link to="/services/handyman-services" className="hover:text-white transition-colors">Handyman Services</Link></li>

@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/sections/Hero";
 import { Services } from "./components/sections/Services";
@@ -17,7 +17,7 @@ const KitchenRemodeling = lazy(() => import("./pages/services/KitchenRemodeling"
 const BathroomRemodeling = lazy(() => import("./pages/services/BathroomRemodeling"));
 const BasementRemodeling = lazy(() => import("./pages/services/BasementRemodeling"));
 const TrimCarpentry = lazy(() => import("./pages/services/TrimCarpentry"));
-const WindowDoorInstallation = lazy(() => import("./pages/services/WindowDoorInstallation"));
+const WaterDamageRestoration = lazy(() => import("./pages/services/WaterDamageRestoration"));
 const TileInstallation = lazy(() => import("./pages/services/TileInstallation"));
 const FlooringInstallation = lazy(() => import("./pages/services/FlooringInstallation"));
 const HandymanServices = lazy(() => import("./pages/services/HandymanServices"));
@@ -99,7 +99,8 @@ function ClientShell() {
           <Route path="/services/bathroom-remodeling" element={<RoutePage path="/services/bathroom-remodeling" Lazy={BathroomRemodeling} />} />
           <Route path="/services/basement-remodeling" element={<RoutePage path="/services/basement-remodeling" Lazy={BasementRemodeling} />} />
           <Route path="/services/trim-carpentry" element={<RoutePage path="/services/trim-carpentry" Lazy={TrimCarpentry} />} />
-          <Route path="/services/windows-doors" element={<RoutePage path="/services/windows-doors" Lazy={WindowDoorInstallation} />} />
+          <Route path="/services/water-damage-restoration" element={<RoutePage path="/services/water-damage-restoration" Lazy={WaterDamageRestoration} />} />
+          <Route path="/services/windows-doors" element={<Navigate to="/services" replace />} />
           <Route path="/services/tile-installation" element={<RoutePage path="/services/tile-installation" Lazy={TileInstallation} />} />
           <Route path="/services/flooring-installation" element={<RoutePage path="/services/flooring-installation" Lazy={FlooringInstallation} />} />
           <Route path="/services/handyman-services" element={<RoutePage path="/services/handyman-services" Lazy={HandymanServices} />} />

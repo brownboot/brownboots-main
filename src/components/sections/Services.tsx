@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChefHat, Bath, DoorOpen, ArrowRight, Box, Scaling, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
+import { ChefHat, Bath, Droplets, ArrowRight, Box, Scaling, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const services = [
@@ -32,11 +32,11 @@ const services = [
     features: ["Crown Molding", "Custom Built-ins", "Decorative Trim"]
   },
   {
-    title: "Windows & Doors",
-    description: "Improve energy efficiency and curb appeal with precision-installed windows and doors.",
-    icon: DoorOpen,
-    link: "/services/windows-doors",
-    features: ["Energy Efficient", "Entry Systems", "Expert Sealing"]
+    title: "Water Damage Restoration",
+    description: "Repair and restore rooms after water damage, including drywall, flooring, tile, and finish work.",
+    icon: Droplets,
+    link: "/services/water-damage-restoration",
+    features: ["Drywall Repair", "Flooring & Tile", "Finish Restoration"]
   },
   {
     title: "Tile Installation",
@@ -58,13 +58,6 @@ const services = [
     icon: Wrench,
     link: "/services/handyman-services",
     features: ["Interior Repairs", "Finish Fixes", "Punch-List Work"]
-  },
-  {
-    title: "General Repairs",
-    description: "Reliable solutions for your home's maintenance and repair needs, handled with care.",
-    icon: CheckCircle2,
-    link: "/services/handyman-services",
-    features: ["Small Repairs", "Interior Fixes", "General Maintenance"]
   }
 ];
 

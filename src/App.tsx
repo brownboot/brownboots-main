@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/sections/Hero";
 import { Services } from "./components/sections/Services";
@@ -14,7 +14,7 @@ import KitchenRemodeling from "./pages/services/KitchenRemodeling";
 import BathroomRemodeling from "./pages/services/BathroomRemodeling";
 import BasementRemodeling from "./pages/services/BasementRemodeling";
 import TrimCarpentry from "./pages/services/TrimCarpentry";
-import WindowDoorInstallation from "./pages/services/WindowDoorInstallation";
+import WaterDamageRestoration from "./pages/services/WaterDamageRestoration";
 import TileInstallation from "./pages/services/TileInstallation";
 import FlooringInstallation from "./pages/services/FlooringInstallation";
 import HandymanServices from "./pages/services/HandymanServices";
@@ -77,7 +77,8 @@ export function AppShell() {
           <Route path="/services/bathroom-remodeling" element={<BathroomRemodeling />} />
           <Route path="/services/basement-remodeling" element={<BasementRemodeling />} />
           <Route path="/services/trim-carpentry" element={<TrimCarpentry />} />
-          <Route path="/services/windows-doors" element={<WindowDoorInstallation />} />
+          <Route path="/services/water-damage-restoration" element={<WaterDamageRestoration />} />
+          <Route path="/services/windows-doors" element={<Navigate to="/services" replace />} />
           <Route path="/services/tile-installation" element={<TileInstallation />} />
           <Route path="/services/flooring-installation" element={<FlooringInstallation />} />
           <Route path="/services/handyman-services" element={<HandymanServices />} />
