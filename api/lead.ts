@@ -2,7 +2,7 @@ import {
   createJobberLead,
   JobberConfigError,
   type LeadPayload,
-} from "./lib/jobberLead";
+} from "./lib/jobberLead.js";
 
 type LeadRequestBody = LeadPayload & {
   company_website?: unknown;
