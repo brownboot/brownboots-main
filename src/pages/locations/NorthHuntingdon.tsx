@@ -16,7 +16,7 @@ const NorthHuntingdon = () => {
     const faqs = [
         {
             question: `How does the building permit process work in ${city} Township?`,
-            answer: `${city} Township requires zoning and building permits (PA UCC compliant) for most additions and major renovations. We handle all documentation for the township planning commission, ensuring your project meets local setback and drainage requirements.`
+            answer: `${city} Township requires zoning and building permits (PA UCC compliant) for most remodeling, bathroom, kitchen, basement, and finish carpentry projects. We handle all documentation for the township planning commission, ensuring your project meets local setback and drainage requirements.`
         },
         {
             question: `Do you specialize in patio home remodeling near Indian Lake?`,
@@ -42,9 +42,9 @@ const NorthHuntingdon = () => {
 
             <LocationSchema
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
-                description={`Premier home remodeler serving ${fullCity}. Specialized in high-end renovations and custom additions across the Norwin area.`}
+                description={`Premier home remodeler serving ${fullCity}. Specialized in kitchen, bathroom, basement, tile, flooring, and finish carpentry work across the Norwin area.`}
                 image="/logo-primary.png"
-                url={`https://brownbootrr.com/locations/north-huntingdon`}
+                url={`https://www.brownbootrr.com/locations/north-huntingdon`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
                 geo={{ latitude: 40.3262, longitude: -79.7423 }}

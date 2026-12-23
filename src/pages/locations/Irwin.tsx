@@ -44,7 +44,7 @@ const Irwin = () => {
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Irwin's local remodeling experts. Specializing in custom kitchens, baths, and structural repairs across the Norwin area and historic Irwin.`}
                 image="/logo-primary.png"
-                url={`https://brownbootrr.com/locations/irwin`}
+                url={`https://www.brownbootrr.com/locations/irwin`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
                 geo={{ latitude: 40.3340, longitude: -79.7028 }}

@@ -44,7 +44,7 @@ const Greensburg = () => {
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Greensburg's local remodeling experts. Specializing in high-end kitchen and bath transformations for homeowners in the County Seat.`}
                 image="/logo-primary.png"
-                url={`https://brownbootrr.com/locations/greensburg`}
+                url={`https://www.brownbootrr.com/locations/greensburg`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
                 geo={{ latitude: 40.3015, longitude: -79.5389 }}

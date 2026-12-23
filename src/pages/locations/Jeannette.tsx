@@ -44,7 +44,7 @@ const Jeannette = () => {
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Premier home remodeler serving ${fullCity}. Expert in custom kitchen and bath transformations for 'The Glass City' homeowners.`}
                 image="/logo-primary.png"
-                url={`https://brownbootrr.com/locations/jeannette`}
+                url={`https://www.brownbootrr.com/locations/jeannette`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
                 geo={{ latitude: 40.3278, longitude: -79.6156 }}
@@ -79,7 +79,7 @@ const Jeannette = () => {
                             <div className="space-y-4 mb-8">
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />
-                                    <span>Historic 'Glass City' Structural Expertise</span>
+                                    <span>Historic 'Glass City' Remodeling & Finish Care</span>
                                 </div>
                                 <div className="flex items-center gap-3 text-slate-800 font-bold">
                                     <CheckCircle2 className="w-5 h-5 text-primary" />

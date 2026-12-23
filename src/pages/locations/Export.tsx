@@ -44,7 +44,7 @@ const Export = () => {
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Premier home remodeler serving ${fullCity}. Specialist in custom carpentry and historic home updates near the Westmoreland Heritage Trail.`}
                 image="/logo-primary.png"
-                url={`https://brownbootrr.com/locations/export`}
+                url={`https://www.brownbootrr.com/locations/export`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}
                 geo={{ latitude: 40.4187, longitude: -79.6231 }}

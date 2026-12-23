@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/sections/Hero";
 import { Services } from "./components/sections/Services";
@@ -6,6 +6,7 @@ import { Gallery } from "./components/sections/Gallery";
 import { Locations } from "./components/sections/Locations";
 import { Contact } from "./components/sections/Contact";
 import { Footer } from "./components/sections/Footer";
+import { MobileContactBar } from "./components/MobileContactBar";
 import ScrollToTop from "./components/ScrollToTop";
 import SEO from "./components/SEO";
 
@@ -51,43 +52,53 @@ const MainLayout = () => (
   </>
 );
 
+function AppShell() {
+  const { pathname } = useLocation();
+  const padForContactBar = pathname !== "/quote";
+
+  return (
+    <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-24 md:pb-0" : ""}`}>
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<MainLayout />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/locations" element={<LocationsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/process" element={<ProcessPage />} />
+          <Route path="/partnerships" element={<PartnershipsPage />} />
+          <Route path="/referrals" element={<ReferralsPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/quote" element={<QuotePage />} />
+          <Route path="/investment-guide" element={<InvestmentGuidePage />} />
+          <Route path="/services/kitchen-remodeling" element={<KitchenRemodeling />} />
+          <Route path="/services/bathroom-remodeling" element={<BathroomRemodeling />} />
+          <Route path="/services/basement-remodeling" element={<BasementRemodeling />} />
+          <Route path="/services/trim-carpentry" element={<TrimCarpentry />} />
+          <Route path="/services/windows-doors" element={<WindowDoorInstallation />} />
+
+          {/* Location Routes */}
+          <Route path="/locations/irwin" element={<Irwin />} />
+          <Route path="/locations/greensburg" element={<Greensburg />} />
+          <Route path="/locations/murrysville" element={<Murrysville />} />
+          <Route path="/locations/export" element={<Export />} />
+          <Route path="/locations/jeannette" element={<Jeannette />} />
+          <Route path="/locations/north-huntingdon" element={<NorthHuntingdon />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+      <Footer />
+      <MobileContactBar />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary">
-        <Navbar />
-        <main>
-          <Routes>
-            <Route path="/" element={<MainLayout />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/locations" element={<LocationsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/process" element={<ProcessPage />} />
-            <Route path="/partnerships" element={<PartnershipsPage />} />
-            <Route path="/referrals" element={<ReferralsPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/quote" element={<QuotePage />} />
-            <Route path="/investment-guide" element={<InvestmentGuidePage />} />
-            <Route path="/services/kitchen-remodeling" element={<KitchenRemodeling />} />
-            <Route path="/services/bathroom-remodeling" element={<BathroomRemodeling />} />
-            <Route path="/services/basement-remodeling" element={<BasementRemodeling />} />
-            <Route path="/services/trim-carpentry" element={<TrimCarpentry />} />
-            <Route path="/services/windows-doors" element={<WindowDoorInstallation />} />
-
-            {/* Location Routes */}
-            <Route path="/locations/irwin" element={<Irwin />} />
-            <Route path="/locations/greensburg" element={<Greensburg />} />
-            <Route path="/locations/murrysville" element={<Murrysville />} />
-            <Route path="/locations/export" element={<Export />} />
-            <Route path="/locations/jeannette" element={<Jeannette />} />
-            <Route path="/locations/north-huntingdon" element={<NorthHuntingdon />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <AppShell />
     </Router>
   );
 }
