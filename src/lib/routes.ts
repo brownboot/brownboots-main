@@ -24,7 +24,6 @@ export const PUBLIC_ROUTES = [
   "/referrals",
   "/contact",
   "/quote",
-  "/investment-guide",
 ] as const;
 
 export type PublicRoute = (typeof PUBLIC_ROUTES)[number];

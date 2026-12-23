@@ -64,7 +64,6 @@ export function Footer() {
               <li><Link to="/services/tile-installation" className="hover:text-white transition-colors">Tile Installation</Link></li>
               <li><Link to="/services/flooring-installation" className="hover:text-white transition-colors">Flooring Installation</Link></li>
               <li><Link to="/services/handyman-services" className="hover:text-white transition-colors">Handyman Services</Link></li>
-              <li><Link to="/investment-guide" className="text-primary font-bold hover:text-red-700 transition-colors">Home Investment Guide</Link></li>
             </ul>
           </div>
 

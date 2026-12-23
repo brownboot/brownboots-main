@@ -10,6 +10,10 @@
             ]
         }
     ],
+    "redirects": [
+        { "source": "/investment-guide", "destination": "/quote", "permanent": true },
+        { "source": "/investment-guide/", "destination": "/quote", "permanent": true }
+    ],
     "rewrites": [
         { "source": "/services", "destination": "/services/index.html" },
         { "source": "/services/", "destination": "/services/index.html" },
@@ -29,8 +33,6 @@
         { "source": "/gallery/", "destination": "/gallery/index.html" },
         { "source": "/quote", "destination": "/quote/index.html" },
         { "source": "/quote/", "destination": "/quote/index.html" },
-        { "source": "/investment-guide", "destination": "/investment-guide/index.html" },
-        { "source": "/investment-guide/", "destination": "/investment-guide/index.html" },
         { "source": "/services/kitchen-remodeling", "destination": "/services/kitchen-remodeling/index.html" },
         { "source": "/services/kitchen-remodeling/", "destination": "/services/kitchen-remodeling/index.html" },
         { "source": "/services/bathroom-remodeling", "destination": "/services/bathroom-remodeling/index.html" },

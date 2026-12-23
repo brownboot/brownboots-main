@@ -5,7 +5,7 @@ type LeadSubmitResponse = {
 };
 
 export type LeadSubmitPayload = {
-  form: "quote" | "investment-guide";
+  form: "quote";
   name?: string;
   email?: string;
   phone?: string;

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Download, CheckCircle } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { QuoteFunnel } from "./QuoteFunnel";
 
@@ -18,27 +18,26 @@ export function Contact() {
               Planning a Remodel?
             </h3>
             <p className="text-slate-300 mb-8 relative z-10 text-lg">
-              Download our free <strong className="text-white">Home Investment Guide</strong>.
-              Learn the secrets to maximizing your investment and budgeting for your project.
+              Tell us about the rooms and how you use the space. We will follow up with a visit and a clear quote.
             </p>
 
             <ul className="space-y-4 mb-8 relative z-10">
               <li className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-400" />
-                <span className="text-slate-200">Budgeting tips for maximum ROI</span>
+                <span className="text-slate-200">Free home visit</span>
               </li>
               <li className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-400" />
-                <span className="text-slate-200">Choosing the right materials</span>
+                <span className="text-slate-200">Clear written quote</span>
               </li>
               <li className="flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 text-green-400" />
-                <span className="text-slate-200">Timeline expectations</span>
+                <span className="text-slate-200">Owner-operated follow-up</span>
               </li>
             </ul>
 
-            <Link to="/investment-guide" className="w-full py-4 bg-primary hover:bg-red-600 text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 relative z-10">
-              <Download className="w-5 h-5" /> Download Free Guide
+            <Link to="/quote" className="w-full py-4 bg-primary hover:bg-red-600 text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 relative z-10">
+              Request A Quote
             </Link>
           </div>
 

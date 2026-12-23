@@ -131,12 +131,6 @@ const Murrysville = () => {
                                     >
                                         Get Free Quote
                                     </Link>
-                                    <Link
-                                        to="/investment-guide"
-                                        className="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 text-white w-full justify-center py-4 rounded-xl font-bold hover:bg-white/20 transition-all font-display text-center"
-                                    >
-                                        See Price Guide
-                                    </Link>
                                 </div>
                             </div>
                         </div>
@@ -168,7 +162,7 @@ const Murrysville = () => {
                         <FileText className="w-16 h-16 text-primary mx-auto mb-8" />
                         <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6">Planning a Remodel in {city}?</h2>
                         <p className="text-lg text-slate-600 mb-10">
-                            Don't start without the local data. Our <strong>Murrysville Homeowner's Guide</strong> includes current permit fee estimates and Franklin Regional-area delivery costs for 2025.
+                            Start with a visit. We will look at the rooms and give you a clear quote for the Murrysville house in front of us.
                         </p>
                         <div className="flex flex-col sm:flex-row justify-center gap-6">
                             <Link
@@ -176,12 +170,6 @@ const Murrysville = () => {
                                 className="bg-primary text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-red-700 transition-all shadow-xl shadow-primary/20 font-display text-center"
                             >
                                 Get Free Quote
-                            </Link>
-                            <Link
-                                to="/investment-guide"
-                                className="bg-slate-100 text-slate-800 border border-slate-200 px-10 py-5 rounded-full font-bold text-lg hover:bg-slate-200 transition-all font-display text-center"
-                            >
-                                See Price Guide
                             </Link>
                         </div>
                     </div>

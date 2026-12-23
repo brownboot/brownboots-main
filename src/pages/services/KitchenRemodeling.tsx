@@ -54,12 +54,6 @@ const KitchenRemodeling = () => {
                             >
                                 Get Free Quote
                             </Link>
-                            <Link
-                                to="/investment-guide"
-                                className="w-full sm:w-auto inline-flex items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/20 transition-all"
-                            >
-                                See Price Guide
-                            </Link>
                         </div>
                     </motion.div>
                 </div>
@@ -202,12 +196,6 @@ const KitchenRemodeling = () => {
                                     className="inline-flex items-center justify-center bg-primary text-white px-12 py-6 rounded-full font-bold text-xl hover:bg-red-700 transition-all shadow-2xl shadow-primary/40"
                                 >
                                     Get Free Quote
-                                </Link>
-                                <Link
-                                    to="/investment-guide"
-                                    className="inline-flex items-center justify-center bg-white/10 backdrop-blur-md border border-white/20 text-white px-12 py-6 rounded-full font-bold text-xl hover:bg-white/20 transition-all shadow-2xl"
-                                >
-                                    See Price Guide
                                 </Link>
                             </div>
                         </div>

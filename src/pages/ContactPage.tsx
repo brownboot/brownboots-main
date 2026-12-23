@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, CheckCircle, Download, Facebook, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle, Facebook, Instagram } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { QuoteFunnel } from '../components/sections/QuoteFunnel';
 import SEO from '../components/SEO';
@@ -112,20 +112,20 @@ const ContactPage = () => {
                                 <div className="relative z-10">
                                     <h3 className="text-2xl font-display font-bold mb-4 tracking-tight">Planning a Remodel?</h3>
                                     <p className="text-slate-400 mb-8 max-w-sm italic leading-relaxed">
-                                        "Download our free guide on how to maximize ROI and avoid common mistakes when remodeling your home."
+                                        Tell us about the rooms and how you use the space. We will follow up with a visit and a clear quote.
                                     </p>
                                     <ul className="space-y-4 mb-8">
                                         <li className="flex items-center gap-3 text-sm font-medium">
                                             <CheckCircle className="w-5 h-5 text-green-400" />
-                                            Budgeting tips for maximum ROI
+                                            Free home visit
                                         </li>
                                         <li className="flex items-center gap-3 text-sm font-medium">
                                             <CheckCircle className="w-5 h-5 text-green-400" />
-                                            Choosing the right materials
+                                            Clear written quote
                                         </li>
                                     </ul>
-                                    <Link to="/investment-guide" className="inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-red-700 transition-all shadow-xl shadow-primary/20">
-                                        <Download className="w-5 h-5" /> Download Guide
+                                    <Link to="/quote" className="inline-flex items-center gap-3 bg-primary text-white px-8 py-4 rounded-full font-bold hover:bg-red-700 transition-all shadow-xl shadow-primary/20">
+                                        Request A Quote
                                     </Link>
                                 </div>
                             </div>

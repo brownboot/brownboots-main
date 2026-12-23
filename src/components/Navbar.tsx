@@ -96,7 +96,6 @@ export function Navbar() {
                 <div className="bg-white rounded-xl shadow-xl border border-slate-100 p-2 min-w-[180px]">
                   <Link to="/partnerships" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium text-sm">Realtors & Trades</Link>
                   <Link to="/referrals" className="block px-4 py-2 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium text-sm">Referral Program</Link>
-                  <Link to="/investment-guide" className="block px-4 py-2 text-primary hover:bg-red-50 rounded-lg transition-colors font-bold text-sm">Home Investment Guide</Link>
                 </div>
               </div>
             </div>
@@ -237,13 +236,6 @@ export function Navbar() {
               >
                 <Phone className="w-5 h-5" /> (724) 995-3320
               </a>
-              <Link
-                to="/investment-guide"
-                onClick={close}
-                className="w-full text-center text-primary font-bold text-sm py-3 active:opacity-70 transition-opacity"
-              >
-                Download Free Investment Guide →
-              </Link>
             </motion.div>
           </motion.div>
         )}

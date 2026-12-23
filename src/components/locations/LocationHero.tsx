@@ -58,12 +58,6 @@ const LocationHero = ({ city, subtitle }: LocationHeroProps) => {
                         >
                             Get Free Quote
                         </Link>
-                        <Link
-                            to="/investment-guide"
-                            className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/20 transition-all font-display text-center"
-                        >
-                            See Price Guide
-                        </Link>
                     </div>
                 </motion.div>
             </div>

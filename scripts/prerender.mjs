@@ -32,7 +32,6 @@ const PUBLIC_ROUTES = [
   "/referrals",
   "/contact",
   "/quote",
-  "/investment-guide",
 ];
 
 const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
