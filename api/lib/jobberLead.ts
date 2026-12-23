@@ -56,7 +56,7 @@ const PROJECT_LABELS: Record<string, string> = {
   bathroom: "Bathroom Remodeling",
   basement: "Basement Remodeling",
   trim: "Trim Carpentry",
-  "windows-doors": "Windows & Doors",
+  "water-damage-restoration": "Water Damage Restoration",
   tile: "Tile Installation",
   flooring: "Flooring Installation",
   handyman: "Handyman Services",

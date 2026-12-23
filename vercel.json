@@ -12,7 +12,9 @@
     ],
     "redirects": [
         { "source": "/investment-guide", "destination": "/quote", "permanent": true },
-        { "source": "/investment-guide/", "destination": "/quote", "permanent": true }
+        { "source": "/investment-guide/", "destination": "/quote", "permanent": true },
+        { "source": "/services/windows-doors", "destination": "/services", "permanent": true },
+        { "source": "/services/windows-doors/", "destination": "/services", "permanent": true }
     ],
     "rewrites": [
         { "source": "/services", "destination": "/services/index.html" },
@@ -41,8 +43,8 @@
         { "source": "/services/basement-remodeling/", "destination": "/services/basement-remodeling/index.html" },
         { "source": "/services/trim-carpentry", "destination": "/services/trim-carpentry/index.html" },
         { "source": "/services/trim-carpentry/", "destination": "/services/trim-carpentry/index.html" },
-        { "source": "/services/windows-doors", "destination": "/services/windows-doors/index.html" },
-        { "source": "/services/windows-doors/", "destination": "/services/windows-doors/index.html" },
+        { "source": "/services/water-damage-restoration", "destination": "/services/water-damage-restoration/index.html" },
+        { "source": "/services/water-damage-restoration/", "destination": "/services/water-damage-restoration/index.html" },
         { "source": "/services/tile-installation", "destination": "/services/tile-installation/index.html" },
         { "source": "/services/tile-installation/", "destination": "/services/tile-installation/index.html" },
         { "source": "/services/flooring-installation", "destination": "/services/flooring-installation/index.html" },

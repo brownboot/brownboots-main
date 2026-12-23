@@ -16,7 +16,7 @@ const routeImporters: Record<string, () => Promise<PageModule>> = {
   "/services/bathroom-remodeling": () => import("./pages/services/BathroomRemodeling"),
   "/services/basement-remodeling": () => import("./pages/services/BasementRemodeling"),
   "/services/trim-carpentry": () => import("./pages/services/TrimCarpentry"),
-  "/services/windows-doors": () => import("./pages/services/WindowDoorInstallation"),
+  "/services/water-damage-restoration": () => import("./pages/services/WaterDamageRestoration"),
   "/services/tile-installation": () => import("./pages/services/TileInstallation"),
   "/services/flooring-installation": () => import("./pages/services/FlooringInstallation"),
   "/services/handyman-services": () => import("./pages/services/HandymanServices"),

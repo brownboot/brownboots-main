@@ -5,7 +5,7 @@ export const PUBLIC_ROUTES = [
   "/services/bathroom-remodeling",
   "/services/basement-remodeling",
   "/services/trim-carpentry",
-  "/services/windows-doors",
+  "/services/water-damage-restoration",
   "/services/tile-installation",
   "/services/flooring-installation",
   "/services/handyman-services",
