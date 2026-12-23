@@ -28,6 +28,15 @@ function asPhotoCount(value: unknown): number {
   return Math.max(0, Math.min(5, Math.floor(value)));
 }
 
+function asPhotoPathnames(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .slice(0, 5);
+}
+
 function isHoneypotFilled(value: unknown): boolean {
   return asTrimmedString(value).length > 0;
 }
@@ -59,6 +68,8 @@ export async function POST(request: Request): Promise<Response> {
     zip: asTrimmedString(body.zip),
     heardAbout: asTrimmedString(body.heardAbout),
     photoCount: asPhotoCount(body.photoCount),
+    photoPathnames: asPhotoPathnames(body.photoPathnames),
+    photoUploadFailed: body.photoUploadFailed === true,
   };
 
   if (!lead.name || !lead.email || !lead.phone) {

@@ -25,7 +25,8 @@ import {
     MessageSquare,
     Home,
 } from 'lucide-react';
-import { submitLead } from '../../lib/leadSubmit';
+import { submitLead, uploadQuotePhoto } from '../../lib/leadSubmit';
+import { compressQuotePhoto } from '../../lib/photoCompress';
 import { FormSubmitError } from '../shared/FormSubmitError';
 import { HoneypotField, isHoneypotTriggered } from '../shared/HoneypotField';
 
@@ -95,7 +96,7 @@ const steps = [
     {
         id: 'photos',
         title: 'Can you add photos of the project?',
-        subtitle: 'Optional. Images only, up to 5 photos and 8 MB each.',
+        subtitle: 'Optional. Images only, up to 5 photos and 8 MB each. Photos are sent with your quote request.',
         optional: true,
     },
     {
@@ -275,8 +276,20 @@ export const QuoteFunnel = () => {
         }
 
         const nextData = { ...formData, ...overrides };
+        const selectedPhotos = (overrides?.photoCount ?? photos.length) > 0 ? photos : [];
         setLoading(true);
         try {
+            const photoPathnames: string[] = [];
+            let photoUploadFailed = false;
+            for (const photo of selectedPhotos) {
+                try {
+                    const compressed = await compressQuotePhoto(photo);
+                    photoPathnames.push(await uploadQuotePhoto(compressed));
+                } catch (error) {
+                    console.error(error);
+                    photoUploadFailed = true;
+                }
+            }
             const succeeded = await submitLead({
                 form: 'quote',
                 name: nextData.name.trim(),
@@ -290,7 +303,9 @@ export const QuoteFunnel = () => {
                 timeline: nextData.timeline,
                 budget: nextData.budget,
                 heardAbout: nextData.heardAbout.trim(),
-                photoCount: overrides?.photoCount ?? photos.length,
+                photoCount: selectedPhotos.length,
+                photoPathnames,
+                photoUploadFailed,
             });
             if (succeeded) {
                 setIsSubmitted(true);
@@ -469,9 +484,6 @@ export const QuoteFunnel = () => {
 
                     {step.id === 'photos' && (
                         <div className="space-y-5">
-                            <p className="rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 text-slate-600 leading-relaxed">
-                                Photos chosen here stay on this device. They are not sent with the quote request yet.
-                            </p>
                             <div>
                                 <label htmlFor="quote-photos" className="block text-sm font-bold text-slate-700 mb-2">
                                     Project photos <span className="font-medium text-slate-400">(optional)</span>
