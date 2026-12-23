@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { MapPin, CheckCircle2, Phone, Home, Users, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { loadLeaflet } from '../lib/loadLeaflet';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
 import { Particles } from '../components/effects/Particles';
 import { LightBeams } from '../components/effects/LightBeams';
@@ -22,32 +23,41 @@ const LocationsPage = () => {
     const markersRef = useRef<{ [key: string]: any }>({});
 
     useEffect(() => {
-        if (typeof window !== "undefined" && (window as any).L && mapRef.current && !mapInstance.current) {
-            const L = (window as any).L;
+        let cancelled = false;
 
-            mapInstance.current = L.map(mapRef.current, {
-                scrollWheelZoom: true
-            }).setView([40.34, -79.63], 11);
+        loadLeaflet()
+            .then((L) => {
+                if (cancelled || !mapRef.current || mapInstance.current) {
+                    return;
+                }
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(mapInstance.current);
+                mapInstance.current = L.map(mapRef.current, {
+                    scrollWheelZoom: true
+                }).setView([40.34, -79.63], 11);
 
-            L.circle([40.34, -79.63], {
-                color: '#FE0000',
-                fillColor: '#FE0000',
-                fillOpacity: 0.1,
-                radius: 12000
-            }).addTo(mapInstance.current);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(mapInstance.current);
 
-            locationsData.forEach(loc => {
-                const marker = L.marker([loc.lat, loc.lng]).addTo(mapInstance.current);
-                marker.bindPopup(`<b>${loc.name}</b><br>Our Service Area`);
-                markersRef.current[loc.name] = marker;
+                L.circle([40.34, -79.63], {
+                    color: '#FE0000',
+                    fillColor: '#FE0000',
+                    fillOpacity: 0.1,
+                    radius: 12000
+                }).addTo(mapInstance.current);
+
+                locationsData.forEach(loc => {
+                    const marker = L.marker([loc.lat, loc.lng]).addTo(mapInstance.current);
+                    marker.bindPopup(`<b>${loc.name}</b><br>Our Service Area`);
+                    markersRef.current[loc.name] = marker;
+                });
+            })
+            .catch((error) => {
+                console.error(error);
             });
-        }
 
         return () => {
+            cancelled = true;
             if (mapInstance.current) {
                 mapInstance.current.remove();
                 mapInstance.current = null;

@@ -36,7 +36,7 @@ const Greensburg = () => {
         <>
             <SEO
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
-                description={`Premium home remodeling in ${fullCity}. Award-winning craftsmanship for historic homes and new developments across the Westmoreland area.`}
+                description={`Premium home remodeling in ${fullCity}. Careful craftsmanship for historic homes and new developments across the Westmoreland area.`}
                 keywords={`Greensburg PA Remodeling, Home Repair Greensburg, Kitchen Remodel Greensburg PA, Bathroom Renovation Greensburg, ${fullCity} Contractor`}
             />
 

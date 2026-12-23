@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { MapPin } from "lucide-react";
+import { loadLeaflet } from "../../lib/loadLeaflet";
 
 const locations = [
   { name: "Irwin, PA", lat: 40.3340, lng: -79.7028 },
@@ -16,35 +17,44 @@ export function Locations() {
   const markersRef = useRef<{ [key: string]: any }>({});
 
   useEffect(() => {
-    if (typeof window !== "undefined" && (window as any).L && mapRef.current && !mapInstance.current) {
-      const L = (window as any).L;
+    let cancelled = false;
 
-      // Initialize map centered in Westmoreland County area
-      mapInstance.current = L.map(mapRef.current, {
-        scrollWheelZoom: true // Enabled for better interactivity as requested
-      }).setView([40.34, -79.63], 11);
+    loadLeaflet()
+      .then((L) => {
+        if (cancelled || !mapRef.current || mapInstance.current) {
+          return;
+        }
 
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(mapInstance.current);
+        // Initialize map centered in Westmoreland County area
+        mapInstance.current = L.map(mapRef.current, {
+          scrollWheelZoom: true // Enabled for better interactivity as requested
+        }).setView([40.34, -79.63], 11);
 
-      // Add a service area circle
-      L.circle([40.34, -79.63], {
-        color: '#FE0000',
-        fillColor: '#FE0000',
-        fillOpacity: 0.1,
-        radius: 12000
-      }).addTo(mapInstance.current);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(mapInstance.current);
 
-      // Add markers for each location
-      locations.forEach(loc => {
-        const marker = L.marker([loc.lat, loc.lng]).addTo(mapInstance.current);
-        marker.bindPopup(`<b>${loc.name}</b><br>Expert Remodeling Service Area`);
-        markersRef.current[loc.name] = marker;
+        // Add a service area circle
+        L.circle([40.34, -79.63], {
+          color: '#FE0000',
+          fillColor: '#FE0000',
+          fillOpacity: 0.1,
+          radius: 12000
+        }).addTo(mapInstance.current);
+
+        // Add markers for each location
+        locations.forEach(loc => {
+          const marker = L.marker([loc.lat, loc.lng]).addTo(mapInstance.current);
+          marker.bindPopup(`<b>${loc.name}</b><br>Expert Remodeling Service Area`);
+          markersRef.current[loc.name] = marker;
+        });
+      })
+      .catch((error) => {
+        console.error(error);
       });
-    }
 
     return () => {
+      cancelled = true;
       if (mapInstance.current) {
         mapInstance.current.remove();
         mapInstance.current = null;

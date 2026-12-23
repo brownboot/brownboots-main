@@ -46,7 +46,7 @@ const NotFoundPage = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-12">
                         <Link to="/services" className="rounded-3xl border border-slate-100 bg-slate-50 p-6 hover:border-primary/30 hover:shadow-md transition-all">
                             <h2 className="font-display font-bold text-slate-900 mb-2">Our Services</h2>
-                            <p className="text-slate-600 text-sm">Kitchens, bathrooms, basements, trim, and windows & doors.</p>
+                            <p className="text-slate-600 text-sm">Kitchens, bathrooms, basements, tile, flooring, trim, windows, and handyman work.</p>
                         </Link>
                         <Link to="/locations" className="rounded-3xl border border-slate-100 bg-slate-50 p-6 hover:border-primary/30 hover:shadow-md transition-all">
                             <h2 className="font-display font-bold text-slate-900 mb-2">Service Areas</h2>

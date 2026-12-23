@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChefHat, Bath, Box, Scaling, DoorOpen, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ChefHat, Bath, Box, Scaling, DoorOpen, ArrowRight, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
@@ -42,6 +42,27 @@ const ServicesPage = () => {
             icon: DoorOpen,
             link: "/services/windows-doors",
             features: ["Energy Efficient Options", "Entry Door Systems", "Expert Sealing"]
+        },
+        {
+            title: "Tile Installation",
+            description: "Shower walls, bathroom floors, kitchen backsplashes, and entry tile set with careful layout and clean finishing.",
+            icon: Grid3x3,
+            link: "/services/tile-installation",
+            features: ["Shower Surrounds", "Floor Tile", "Kitchen Backsplashes"]
+        },
+        {
+            title: "Flooring Installation",
+            description: "Luxury vinyl, hardwood, and laminate installed with attention to the subfloor, transitions, and trim.",
+            icon: Layers,
+            link: "/services/flooring-installation",
+            features: ["Luxury Vinyl", "Hardwood & Laminate", "Transitions & Trim"]
+        },
+        {
+            title: "Handyman Services",
+            description: "Select interior repairs and finish fixes for homeowners who want small jobs handled with the same care as a remodel.",
+            icon: Wrench,
+            link: "/services/handyman-services",
+            features: ["Interior Repairs", "Finish Fixes", "Punch-List Work"]
         }
     ];
 
@@ -50,7 +71,7 @@ const ServicesPage = () => {
             <SEO
                 title="Our Services | BrownBoot Repairs & Remodeling"
                 description="Explore our range of professional home remodeling services in Westmoreland County, PA. From kitchens to custom trim, we bring quality craftsmanship to every project."
-                keywords="Home Remodeling Services, Kitchen Remodeling, Bathroom Renovations, Basement Finishing, Trim Carpentry, Window Installation"
+                keywords="Home Remodeling Services, Kitchen Remodeling, Bathroom Renovations, Basement Finishing, Trim Carpentry, Window Installation, Tile Installation, Flooring Installation, Handyman Services"
             />
 
             {/* Hero Section */}
