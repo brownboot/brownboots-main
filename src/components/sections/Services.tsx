@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChefHat, Bath, Construction, Layout, DoorOpen, ArrowRight, Box, Scaling, CheckCircle2 } from 'lucide-react';
+import { ChefHat, Bath, DoorOpen, ArrowRight, Box, Scaling, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const services = [
@@ -39,10 +39,31 @@ const services = [
     features: ["Energy Efficient", "Entry Systems", "Expert Sealing"]
   },
   {
+    title: "Tile Installation",
+    description: "Shower walls, bathroom floors, and kitchen backsplashes set with careful layout and clean finishing.",
+    icon: Grid3x3,
+    link: "/services/tile-installation",
+    features: ["Shower Surrounds", "Floor Tile", "Kitchen Backsplashes"]
+  },
+  {
+    title: "Flooring Installation",
+    description: "Luxury vinyl, hardwood, and laminate installed with attention to the subfloor, transitions, and trim.",
+    icon: Layers,
+    link: "/services/flooring-installation",
+    features: ["Luxury Vinyl", "Hardwood & Laminate", "Transitions & Trim"]
+  },
+  {
+    title: "Handyman Services",
+    description: "Select interior repairs and finish fixes for the jobs that keep adding up around the house.",
+    icon: Wrench,
+    link: "/services/handyman-services",
+    features: ["Interior Repairs", "Finish Fixes", "Punch-List Work"]
+  },
+  {
     title: "General Repairs",
     description: "Reliable solutions for your home's maintenance and repair needs, handled with care.",
     icon: CheckCircle2,
-    link: "/services",
+    link: "/services/handyman-services",
     features: ["Small Repairs", "Interior Fixes", "General Maintenance"]
   }
 ];

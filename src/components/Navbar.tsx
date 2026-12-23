@@ -58,6 +58,9 @@ export function Navbar() {
                   <Link to="/services/basement-remodeling" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Basement Remodeling</Link>
                   <Link to="/services/trim-carpentry" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Trim Carpentry</Link>
                   <Link to="/services/windows-doors" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Windows & Doors</Link>
+                  <Link to="/services/tile-installation" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Tile Installation</Link>
+                  <Link to="/services/flooring-installation" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Flooring Installation</Link>
+                  <Link to="/services/handyman-services" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Handyman Services</Link>
                 </div>
               </div>
             </div>
@@ -167,6 +170,9 @@ export function Navbar() {
                     { to: "/services/basement-remodeling", label: "Basement" },
                     { to: "/services/trim-carpentry", label: "Trim & Carpentry" },
                     { to: "/services/windows-doors", label: "Windows & Doors" },
+                    { to: "/services/tile-installation", label: "Tile" },
+                    { to: "/services/flooring-installation", label: "Flooring" },
+                    { to: "/services/handyman-services", label: "Handyman" },
                     { to: "/services", label: "All Services →" },
                   ].map(({ to, label }) => (
                     <Link

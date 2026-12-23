@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     ChevronRight,
@@ -89,9 +90,20 @@ const steps = [
     }
 ];
 
+const projectTypeValues = new Set(
+    steps[0].fields.map((field) => field.value).filter((value): value is string => Boolean(value)),
+);
+
 export const QuoteFunnel = () => {
+    const [searchParams] = useSearchParams();
+    const requestedService = searchParams.get('service');
+    const preselectedService = requestedService && projectTypeValues.has(requestedService)
+        ? requestedService
+        : undefined;
     const [currentStep, setCurrentStep] = useState(0);
-    const [formData, setFormData] = useState<Record<string, string>>({});
+    const [formData, setFormData] = useState<Record<string, string>>(
+        preselectedService ? { 'project-type': preselectedService } : {},
+    );
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [submitError, setSubmitError] = useState(false);
