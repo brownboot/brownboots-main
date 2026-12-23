@@ -38,12 +38,13 @@ const Greensburg = () => {
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
                 description={`Premium home remodeling in ${fullCity}. Careful craftsmanship for historic homes and new developments across the Westmoreland area.`}
                 keywords={`Greensburg PA Remodeling, Home Repair Greensburg, Kitchen Remodel Greensburg PA, Bathroom Renovation Greensburg, ${fullCity} Contractor`}
+                canonical="https://www.brownbootrr.com/locations/greensburg"
             />
 
             <LocationSchema
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Greensburg's local remodeling experts. Specializing in high-end kitchen and bath transformations for homeowners in the County Seat.`}
-                image="/logo-primary.png"
+                image="/logo-primary.webp"
                 url={`https://www.brownbootrr.com/locations/greensburg`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}

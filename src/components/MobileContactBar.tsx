@@ -3,8 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 
 export function MobileContactBar() {
   const { pathname } = useLocation();
+  const normalizedPath = pathname.replace(/\/$/, "") || "/";
 
-  if (pathname === "/quote") {
+  if (normalizedPath === "/quote") {
     return null;
   }
 

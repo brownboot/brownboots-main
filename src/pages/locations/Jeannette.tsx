@@ -38,12 +38,13 @@ const Jeannette = () => {
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
                 description={`Premium home remodeling in ${fullCity}. Transparent pricing and precision craftsmanship for kitchen, bathroom, and basement projects.`}
                 keywords={`Jeannette PA Remodeling, Home Repair Jeannette, Kitchen Remodel Jeannette PA, Bathroom Renovation Jeannette, ${fullCity} Contractor`}
+                canonical="https://www.brownbootrr.com/locations/jeannette"
             />
 
             <LocationSchema
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Premier home remodeler serving ${fullCity}. Expert in custom kitchen and bath transformations for 'The Glass City' homeowners.`}
-                image="/logo-primary.png"
+                image="/logo-primary.webp"
                 url={`https://www.brownbootrr.com/locations/jeannette`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}

@@ -11,8 +11,11 @@ export function Footer() {
           <div>
             <Link to="/" className="inline-block mb-6">
               <img
-                src="/logo-primary.png"
+                src="/logo-primary.webp"
                 alt="BrownBoot Logo"
+                width={1024}
+                height={916}
+                loading="lazy"
                 className="h-20 w-auto"
               />
             </Link>

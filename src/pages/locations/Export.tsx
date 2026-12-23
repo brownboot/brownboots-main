@@ -38,12 +38,13 @@ const Export = () => {
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
                 description={`Premium home remodeling in ${fullCity}. Local craftsmen dedicated to quality kitchen, bath, and structural repairs in the heart of Export.`}
                 keywords={`Export PA Remodeling, Home Repair Export, Kitchen Remodel Export PA, Bathroom Renovation Export, ${fullCity} Contractor`}
+                canonical="https://www.brownbootrr.com/locations/export"
             />
 
             <LocationSchema
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Premier home remodeler serving ${fullCity}. Specialist in custom carpentry and historic home updates near the Westmoreland Heritage Trail.`}
-                image="/logo-primary.png"
+                image="/logo-primary.webp"
                 url={`https://www.brownbootrr.com/locations/export`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}

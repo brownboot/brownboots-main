@@ -9,7 +9,7 @@ const HandymanServices = () => {
                 seoKeywords: "Handyman Services Manor PA, Home Repair Westmoreland County, Interior Home Repairs, Punch List Work, Residential Handyman Irwin PA",
                 canonical: "https://www.brownbootrr.com/services/handyman-services",
                 schemaName: "Handyman Services",
-                heroImage: "/gallery-trim.png",
+                heroImage: "/gallery-trim.webp",
                 heroImageAlt: "Finished interior trim and carpentry detail",
                 heroTitle: "Handyman Services for the",
                 heroAccent: "Repairs That Keep Adding Up.",

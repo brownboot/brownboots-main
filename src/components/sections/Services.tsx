@@ -107,7 +107,7 @@ export function Services() {
               </ul>
               <Link
                 to={service.link}
-                className="inline-flex items-center gap-2 font-bold text-primary group-hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 font-bold text-link group-hover:gap-3 transition-all"
               >
                 Learn More <ArrowRight className="w-4 h-4" />
               </Link>

@@ -10,6 +10,7 @@ import { Footer } from "./components/sections/Footer";
 import { MobileContactBar } from "./components/MobileContactBar";
 import ScrollToTop from "./components/ScrollToTop";
 import SEO from "./components/SEO";
+import HomeBusinessSchema from "./components/seo/HomeBusinessSchema";
 
 const KitchenRemodeling = lazy(() => import("./pages/services/KitchenRemodeling"));
 const BathroomRemodeling = lazy(() => import("./pages/services/BathroomRemodeling"));
@@ -26,6 +27,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ProcessPage = lazy(() => import("./pages/ProcessPage"));
 const PartnershipsPage = lazy(() => import("./pages/PartnershipsPage"));
 const ReferralsPage = lazy(() => import("./pages/ReferralsPage"));
+const Manor = lazy(() => import("./pages/locations/Manor"));
 const Irwin = lazy(() => import("./pages/locations/Irwin"));
 const Greensburg = lazy(() => import("./pages/locations/Greensburg"));
 const Murrysville = lazy(() => import("./pages/locations/Murrysville"));
@@ -45,6 +47,7 @@ const MainLayout = () => (
       keywords="Home Remodeling Irwin PA, Kitchen Remodeling Greensburg, Basement Finishing Westmoreland County, Bathroom Renovations, Home Repair Manor PA"
       canonical="https://www.brownbootrr.com/"
     />
+    <HomeBusinessSchema />
     <Hero />
     <Services />
     <Gallery />
@@ -53,9 +56,10 @@ const MainLayout = () => (
   </>
 );
 
-function AppShell() {
+export function AppShell() {
   const { pathname } = useLocation();
-  const padForContactBar = pathname !== "/quote";
+  const normalizedPath = pathname.replace(/\/$/, "") || "/";
+  const padForContactBar = normalizedPath !== "/quote";
 
   return (
     <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-24 md:pb-0" : ""}`}>
@@ -83,6 +87,7 @@ function AppShell() {
             <Route path="/services/flooring-installation" element={<FlooringInstallation />} />
             <Route path="/services/handyman-services" element={<HandymanServices />} />
 
+            <Route path="/locations/manor" element={<Manor />} />
             <Route path="/locations/irwin" element={<Irwin />} />
             <Route path="/locations/greensburg" element={<Greensburg />} />
             <Route path="/locations/murrysville" element={<Murrysville />} />

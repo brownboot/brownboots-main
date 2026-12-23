@@ -21,8 +21,10 @@ const BathroomRemodeling = () => {
                 <div className="absolute inset-0 z-0 text-center">
                     <div className="absolute inset-0 bg-slate-950/70 z-10" />
                     <img
-                        src="/gallery-bathroom.png"
+                        src="/gallery-bathroom.webp"
                         alt="Bathroom Remodeling"
+                        width={640}
+                        height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"
                     />
                     <div className="absolute inset-0 opacity-30 pointer-events-none z-10">

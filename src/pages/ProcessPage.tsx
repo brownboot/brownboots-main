@@ -10,35 +10,35 @@ const steps = [
         name: "Free Home Visit",
         description: "Our process begins with a personal assessment of your project. We offer a 24-48 hour response time to schedule your initial consultation.",
         icon: <Calendar className="w-8 h-8" />,
-        image: "/process-1-v2.jpg",
+        image: "/process-1-v2.webp",
         details: ["Project scope discussion", "Initial measurements", "Budget alignment", "Owner-led consultation"]
     },
     {
         name: "Detailed Estimate",
         description: "Transparency is key. We'll provide a comprehensive quote back to you within 2-3 days of our visit, ensuring no surprises down the line.",
         icon: <ClipboardCheck className="w-8 h-8" />,
-        image: "/process-2-v2.jpg",
+        image: "/process-2-v2.webp",
         details: ["Itemized pricing", "Material options", "Project timeline", "Clear contract terms"]
     },
     {
         name: "Selection & Planning",
         description: "We help you pick finishes and handle the logistics. From material samples to local permits, we set the stage for a perfect build.",
         icon: <PencilRuler className="w-8 h-8" />,
-        image: "/process-3-v2.jpg",
+        image: "/process-3-v2.webp",
         details: ["Material source assistance", "Finish and layout review", "Local permit filing", "Project schedule finalization"]
     },
     {
         name: "Precision Construction",
         description: "Our team brings your vision to life with precision and respect for your home. We maintain a clean, safe job site throughout the build.",
         icon: <HardHat className="w-8 h-8" />,
-        image: "/process-4-v3.jpg",
+        image: "/process-4-v3.webp",
         details: ["Skilled craftsmanship", "Daily clean-up", "Progress updates", "Careful finish and repair work"]
     },
     {
         name: "Final Walkthrough",
         description: "We don't consider the job done until you're completely satisfied. We'll walk through every detail together to ensure perfection.",
         icon: <CheckCircle className="w-8 h-8" />,
-        image: "/process-5-v2.jpg",
+        image: "/process-5-v2.webp",
         details: ["Final inspection", "Detail touch-ups", "Maintenance guidance", "Project sign-off"]
     }
 ];
@@ -50,6 +50,7 @@ const ProcessPage = () => {
                 title="Our Process | The BrownBoot Way"
                 description="Experience a stress-free remodeling journey. From the initial 48-hour estimate to the final walkthrough, discover how we prioritize your home and your time."
                 keywords="Remodeling Process, Construction Timeline, Home Renovation Steps, BrownBoot Way, Estimate to Completion"
+                canonical="https://www.brownbootrr.com/process"
             />
 
             {/* Hero Section */}
@@ -129,6 +130,9 @@ const ProcessPage = () => {
                                         <img
                                             src={step.image}
                                             alt={step.name}
+                                            width={1024}
+                                            height={768}
+                                            loading="lazy"
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

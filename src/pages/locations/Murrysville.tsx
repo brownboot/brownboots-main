@@ -38,12 +38,13 @@ const Murrysville = () => {
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
                 description={`Premium home remodeling in ${fullCity}. Specializing in luxury kitchens, master baths, and custom home transformations throughout the Norwin area.`}
                 keywords={`Murrysville PA Remodeling, Home Repair Murrysville, Kitchen Remodel Murrysville PA, Bathroom Renovation Murrysville, ${fullCity} Contractor`}
+                canonical="https://www.brownbootrr.com/locations/murrysville"
             />
 
             <LocationSchema
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Murrysville's local remodeling experts. Specializing in high-end transformations for Franklin Regional area homeowners.`}
-                image="/logo-primary.png"
+                image="/logo-primary.webp"
                 url={`https://www.brownbootrr.com/locations/murrysville`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}

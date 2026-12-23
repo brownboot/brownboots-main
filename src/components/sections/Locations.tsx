@@ -3,6 +3,7 @@ import { MapPin } from "lucide-react";
 import { loadLeaflet } from "../../lib/loadLeaflet";
 
 const locations = [
+  { name: "Manor, PA", lat: 40.3345, lng: -79.6703 },
   { name: "Irwin, PA", lat: 40.3340, lng: -79.7028 },
   { name: "Greensburg, PA", lat: 40.3015, lng: -79.5389 },
   { name: "Murrysville, PA", lat: 40.4212, lng: -79.6875 },
@@ -82,7 +83,7 @@ export function Locations() {
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row items-stretch gap-12">
           <div className="flex-1 lg:max-w-xl">
-            <h2 className="text-primary font-bold tracking-wider uppercase text-sm mb-2">Service Areas</h2>
+            <h2 className="text-secondary font-bold tracking-wider uppercase text-sm mb-2">Service Areas</h2>
             <h3 className="text-4xl md:text-5xl font-display font-bold text-slate-900 mb-6">Serving Westmoreland County</h3>
             <p className="text-slate-600 mb-10 text-lg leading-relaxed">
               Based in Manor, PA, we are proud to serve homeowners across Westmoreland County.

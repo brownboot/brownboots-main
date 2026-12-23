@@ -38,12 +38,13 @@ const NorthHuntingdon = () => {
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
                 description={`Premium home remodeling in ${fullCity}. Trusted local experts for kitchens, baths, and custom trim work in neighborhoods across North Huntingdon.`}
                 keywords={`North Huntingdon PA Remodeling, Home Repair North Huntingdon, Kitchen Remodel North Huntingdon PA, Bathroom Renovation North Huntingdon, ${fullCity} Contractor`}
+                canonical="https://www.brownbootrr.com/locations/north-huntingdon"
             />
 
             <LocationSchema
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Premier home remodeler serving ${fullCity}. Specialized in kitchen, bathroom, basement, tile, flooring, and finish carpentry work across the Norwin area.`}
-                image="/logo-primary.png"
+                image="/logo-primary.webp"
                 url={`https://www.brownbootrr.com/locations/north-huntingdon`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}

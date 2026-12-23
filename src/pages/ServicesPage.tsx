@@ -72,6 +72,7 @@ const ServicesPage = () => {
                 title="Our Services | BrownBoot Repairs & Remodeling"
                 description="Explore our range of professional home remodeling services in Westmoreland County, PA. From kitchens to custom trim, we bring quality craftsmanship to every project."
                 keywords="Home Remodeling Services, Kitchen Remodeling, Bathroom Renovations, Basement Finishing, Trim Carpentry, Window Installation, Tile Installation, Flooring Installation, Handyman Services"
+                canonical="https://www.brownbootrr.com/services"
             />
 
             {/* Hero Section */}
@@ -142,7 +143,7 @@ const ServicesPage = () => {
                                 </ul>
                                 <Link
                                     to={service.link}
-                                    className="inline-flex items-center gap-2 font-bold text-primary group-hover:gap-3 transition-all"
+                                    className="inline-flex items-center gap-2 font-bold text-link group-hover:gap-3 transition-all"
                                 >
                                     Learn More <ArrowRight className="w-4 h-4" />
                                 </Link>

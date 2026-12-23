@@ -38,12 +38,13 @@ const Irwin = () => {
                 title={`${fullCity} Expert Home Remodeling | BrownBoot`}
                 description={`Premium home remodeling in ${fullCity}. From historic downtown Irwin near the Lamp Theatre to modern renovations in Sunset Valley, Penns Woods, and Norwin Estates.`}
                 keywords={`Irwin PA Remodeling, Home Repair Irwin, Kitchen Remodel Irwin PA, Bathroom Renovation Irwin, ${fullCity} Contractor`}
+                canonical="https://www.brownbootrr.com/locations/irwin"
             />
 
             <LocationSchema
                 name={`BrownBoot Repairs & Remodeling - ${city}`}
                 description={`Irwin's local remodeling experts. Specializing in custom kitchens, baths, and structural repairs across the Norwin area and historic Irwin.`}
-                image="/logo-primary.png"
+                image="/logo-primary.webp"
                 url={`https://www.brownbootrr.com/locations/irwin`}
                 telephone="724-995-3320"
                 address={{ streetAddress: "115 McMahon Dr.", addressLocality: "Manor", addressRegion: "PA", postalCode: "15665", addressCountry: "US" }}

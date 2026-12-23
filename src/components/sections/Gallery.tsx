@@ -4,32 +4,32 @@ import { ArrowRight } from "lucide-react";
 
 const projects = [
   {
-    image: "/gallery-kitchen.png",
+    image: "/gallery-kitchen.webp",
     title: "Modern Kitchen Transformation",
     category: "Full Remodel"
   },
   {
-    image: "/project-kitchen-before-1.jpg",
+    image: "/project-kitchen-before-1.webp",
     title: "Kitchen - Before",
     category: "Full Remodel"
   },
   {
-    image: "/bathroom-after-1.jpg",
+    image: "/bathroom-after-1.webp",
     title: "Bedroom Refresh",
     category: "Remodeling"
   },
   {
-    image: "/project-bedroom-before-1.jpg",
+    image: "/project-bedroom-before-1.webp",
     title: "Bedroom - Before",
     category: "Remodeling"
   },
   {
-    image: "/living-after-1.jpg",
+    image: "/living-after-1.webp",
     title: "Living Room Floor Update",
     category: "Flooring"
   },
   {
-    image: "/gallery-bathroom.png",
+    image: "/gallery-bathroom.webp",
     title: "Bathroom Modernization",
     category: "Bathroom"
   }
@@ -46,7 +46,7 @@ export function Gallery() {
             See the transformation we bring to homes across Westmoreland County.
           </p>
           <div className="mt-8">
-            <Link to="/gallery" className="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">
+            <Link to="/gallery" className="text-link font-bold inline-flex items-center gap-2 hover:gap-3 transition-all">
               View Full Gallery <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -65,6 +65,8 @@ export function Gallery() {
               <img
                 src={project.image}
                 alt={project.title}
+                width={640}
+                height={640}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 loading="lazy"
               />

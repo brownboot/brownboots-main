@@ -15,6 +15,7 @@ const ContactPage = () => {
                 title="Contact Us | BrownBoot Repairs & Remodeling"
                 description="Get a free estimate for your remodeling project in Westmoreland County. Contact BrownBoot Repairs & Remodeling today for quality craftsmanship you can trust."
                 keywords="Contact BrownBoot, Free Remodeling Estimate, Home Remodeling Consultation, Westmoreland County Contractor"
+                canonical="https://www.brownbootrr.com/contact"
             />
 
             {/* Hero Section */}
@@ -158,6 +159,7 @@ const ContactPage = () => {
                 <div className="container mx-auto px-4 text-center">
                     <h4 className="text-slate-400 font-bold uppercase tracking-[0.2em] text-xs mb-8">Serving Westmoreland County</h4>
                     <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 text-slate-400 font-display font-bold text-xl uppercase italic">
+                        <span>Manor</span>
                         <span>Irwin</span>
                         <span>Greensburg</span>
                         <span>Murrysville</span>

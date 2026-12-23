@@ -20,8 +20,10 @@ const QuotePage = () => {
                 <div className="absolute inset-0 z-0">
                     <div className="absolute inset-0 bg-slate-950/80 z-10" />
                     <img
-                        src="/hero-home-v3.jpg"
-                        alt="Luxury Remodeling"
+                        src="/hero-home-v3.webp"
+                        alt="Finished residential interior remodeled by BrownBoot"
+                        width={768}
+                        height={1024}
                         className="absolute inset-0 w-full h-full object-cover opacity-30"
                     />
                     <div className="absolute inset-0 opacity-20 pointer-events-none z-10">
