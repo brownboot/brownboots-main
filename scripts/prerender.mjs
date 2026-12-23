@@ -65,8 +65,12 @@ for (const route of PUBLIC_ROUTES) {
   const outFile = outputPathFor(route);
   mkdirSync(path.dirname(outFile), { recursive: true });
   writeFileSync(outFile, page);
-  if (!page.includes("<h1") && !page.includes("<h2")) {
-    throw new Error(`Prerendered ${route} is missing visible heading content`);
+  const mainHtml = page.split("<main>")[1]?.split("</main>")[0] ?? "";
+  if (!mainHtml.includes("<h1") && !mainHtml.includes("<h2")) {
+    throw new Error(`Prerendered ${route} is missing visible heading content in <main>`);
+  }
+  if (page.includes('id="S:0"') || page.includes("hidden id=\"S:0\"")) {
+    throw new Error(`Prerendered ${route} still hides content behind a streaming placeholder`);
   }
   if (!page.includes('rel="canonical"') || !page.includes("https://www.brownbootrr.com")) {
     throw new Error(`Prerendered ${route} is missing a www canonical`);
