@@ -88,7 +88,7 @@ export function Hero() {
                 </div>
                 <div>
                   <p className="font-bold text-sm">Licensed & Insured</p>
-                  <p className="text-xs text-slate-400">PA #029340</p>
+                  <p className="text-xs text-slate-400">PA212347</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
