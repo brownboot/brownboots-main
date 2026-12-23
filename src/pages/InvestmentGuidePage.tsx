@@ -18,7 +18,7 @@ import {
     Users
 } from 'lucide-react';
 import SEO from '../components/SEO';
-import { submitToFormSubmit } from '../lib/formSubmit';
+import { submitLead } from '../lib/leadSubmit';
 import { FormSubmitError } from '../components/shared/FormSubmitError';
 import { HoneypotField, isHoneypotTriggered } from '../components/shared/HoneypotField';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
@@ -96,13 +96,14 @@ const InvestmentGuidePage = () => {
         setLoading(true);
 
         try {
-            const submissionData = {
-                ...formData,
-                _subject: "New Investment Guide Lead (BrownBoot)",
-                _captcha: "false"
-            };
-
-            const succeeded = await submitToFormSubmit(submissionData);
+            const succeeded = await submitLead({
+                form: 'investment-guide',
+                name: formData.name,
+                email: formData.email,
+                phone: formData.phone,
+                projectType: formData.project,
+                budget: formData.budget,
+            });
             if (succeeded) {
                 setIsSubmitted(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });

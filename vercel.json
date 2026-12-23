@@ -12,7 +12,7 @@
     ],
     "rewrites": [
         {
-            "source": "/((?!robots\\.txt|sitemap\\.xml|favicon\\.ico|favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png|assets/).*)",
+            "source": "/((?!api/|robots\\.txt|sitemap\\.xml|favicon\\.ico|favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png|assets/).*)",
             "destination": "/index.html"
         }
     ]

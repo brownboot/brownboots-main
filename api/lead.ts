@@ -1,0 +1,70 @@
+import {
+  createJobberLead,
+  JobberConfigError,
+  type LeadPayload,
+} from "./lib/jobberLead";
+
+type LeadRequestBody = LeadPayload & {
+  company_website?: unknown;
+  form?: unknown;
+};
+
+function json(status: number, body: Record<string, unknown>): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
+function asTrimmedString(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function isHoneypotFilled(value: unknown): boolean {
+  return asTrimmedString(value).length > 0;
+}
+
+export async function POST(request: Request): Promise<Response> {
+  let body: LeadRequestBody;
+  try {
+    body = (await request.json()) as LeadRequestBody;
+  } catch {
+    return json(400, { success: false });
+  }
+
+  // Bots that fill the hidden field get the same success shape and no Jobber write.
+  if (isHoneypotFilled(body.company_website)) {
+    return json(200, { success: true });
+  }
+
+  const lead: LeadPayload = {
+    form: body.form === "investment-guide" ? "investment-guide" : "quote",
+    name: asTrimmedString(body.name),
+    email: asTrimmedString(body.email),
+    phone: asTrimmedString(body.phone),
+    projectType: asTrimmedString(body.projectType),
+    budget: asTrimmedString(body.budget),
+    timeline: asTrimmedString(body.timeline),
+    city: asTrimmedString(body.city),
+    zip: asTrimmedString(body.zip),
+  };
+
+  if (!lead.name || !lead.email || !lead.phone) {
+    return json(400, { success: false });
+  }
+
+  try {
+    await createJobberLead(lead);
+    return json(200, { success: true });
+  } catch (error) {
+    if (error instanceof JobberConfigError) {
+      console.error("Jobber lead endpoint is missing credentials");
+    } else {
+      console.error("Jobber lead endpoint failed", error);
+    }
+    return json(502, { success: false });
+  }
+}

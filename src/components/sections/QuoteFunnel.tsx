@@ -22,7 +22,7 @@ import {
     Phone,
     ArrowBigRightDash
 } from 'lucide-react';
-import { submitToFormSubmit } from '../../lib/formSubmit';
+import { submitLead } from '../../lib/leadSubmit';
 import { FormSubmitError } from '../shared/FormSubmitError';
 import { HoneypotField, isHoneypotTriggered } from '../shared/HoneypotField';
 
@@ -91,7 +91,7 @@ const steps = [
 
 export const QuoteFunnel = () => {
     const [currentStep, setCurrentStep] = useState(0);
-    const [formData, setFormData] = useState({});
+    const [formData, setFormData] = useState<Record<string, string>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [submitError, setSubmitError] = useState(false);
@@ -121,13 +121,17 @@ export const QuoteFunnel = () => {
         setLoading(true);
 
         try {
-            const submissionData = {
-                ...formData,
-                _subject: "New Quote Request (BrownBoot)",
-                _captcha: "false"
-            };
-
-            const succeeded = await submitToFormSubmit(submissionData);
+            const succeeded = await submitLead({
+                form: 'quote',
+                name: formData.name,
+                email: formData.email,
+                phone: formData.phone,
+                projectType: formData['project-type'],
+                budget: formData.budget,
+                timeline: formData.timeline,
+                city: formData.city,
+                zip: formData.zip,
+            });
             if (succeeded) {
                 setIsSubmitted(true);
             } else {
