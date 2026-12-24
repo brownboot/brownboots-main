@@ -16,6 +16,7 @@ export const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   "/gallery/flooring-dining.webp": { width: 1050, height: 1400 },
   "/gallery/door-entry.webp": { width: 1050, height: 1400 },
   "/gallery/door-glass.webp": { width: 1080, height: 1351 },
+  "/gallery/drywall-oak-kitchen.webp": { width: 1050, height: 1400 },
   "/gallery/door-interior.webp": { width: 1080, height: 1351 },
   "/gallery/window-glass-block.webp": { width: 1050, height: 1400 },
   "/gallery/deck-trex.webp": { width: 1050, height: 1400 },

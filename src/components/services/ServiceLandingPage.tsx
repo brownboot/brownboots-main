@@ -17,6 +17,7 @@ export interface ServiceLandingContent {
     schemaName: string;
     heroImage: string;
     heroImageAlt: string;
+    heroObjectPosition?: string;
     heroTitle: string;
     heroAccent: string;
     heroBody: string;
@@ -67,6 +68,7 @@ const ServiceLandingPage = ({ content }: { content: ServiceLandingContent }) => 
                         width={640}
                         height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"
+                        style={content.heroObjectPosition ? { objectPosition: content.heroObjectPosition } : undefined}
                     />
                     <div className="absolute inset-0 opacity-30 pointer-events-none z-10">
                         <AnimatedGradient />
