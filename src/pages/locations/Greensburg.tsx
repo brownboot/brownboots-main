@@ -141,7 +141,7 @@ const Greensburg = () => {
                 mapEmbedUrl="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24345.8436402434!2d-79.5389!3d40.3015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8834db9f79391ab1%3A0x6337a5be893c52e1!2sGreensburg%2C%20PA!5e0!3m2!1sen!2sus!4v1709920000000!5m2!1sen!2sus"
                 directions={[
                     {
-                        from: "Palace Theatre / Output",
+                        from: "Palace Theatre / Otterman Street",
                         text: "Head North toward Academy Hill. We are frequently active in the historic district, serving established Greensburg families."
                     },
                     {
