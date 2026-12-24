@@ -63,7 +63,7 @@ function RoutePage({
 const MainLayout = () => (
   <>
     <SEO
-      title="Tile, Bathroom & Flooring Remodeling in Manor, PA | BrownBoot"
+      title="Bathroom, Kitchen & Flooring Remodeling in Manor, PA | BrownBoot"
       description="Owner-operated tile, bathroom, flooring, basement, and kitchen remodeling from Manor, PA. Residential work across Westmoreland County for local homes."
       keywords="Tile Installation Manor PA, Bathroom Remodeling Manor PA, Flooring Installation Manor PA, Basement Remodeling, Kitchen Remodeling Westmoreland County"
       canonical="https://www.brownbootrr.com/"
@@ -83,7 +83,7 @@ function ClientShell() {
   const padForContactBar = normalizedPath !== "/quote";
 
   return (
-    <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-36 md:pb-0" : ""}`}>
+    <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-48 md:pb-0" : ""}`}>
       <Navbar />
       <main>
         <Routes>

@@ -10,35 +10,41 @@ const steps = [
         name: "Free Home Visit",
         description: "Our process begins with a personal assessment of your project. We offer a 24-48 hour response time to schedule your initial consultation.",
         icon: <Calendar className="w-8 h-8" />,
-        image: "/process-1-v2.webp",
+        image: null,
         details: ["Project scope discussion", "Initial measurements", "Budget alignment", "Owner-led consultation"]
     },
     {
         name: "Detailed Estimate",
         description: "Transparency is key. We'll provide a comprehensive quote back to you within 2-3 days of our visit, ensuring no surprises down the line.",
         icon: <ClipboardCheck className="w-8 h-8" />,
-        image: "/process-2-v2.webp",
+        image: null,
         details: ["Itemized pricing", "Material options", "Project timeline", "Clear contract terms"]
     },
     {
         name: "Selection & Planning",
         description: "We help you pick finishes and handle the logistics. From material samples to local permits, we set the stage for a perfect build.",
         icon: <PencilRuler className="w-8 h-8" />,
-        image: "/process-3-v2.webp",
+        image: null,
         details: ["Material source assistance", "Finish and layout review", "Local permit filing", "Project schedule finalization"]
     },
     {
         name: "Precision Construction",
         description: "Our team brings your vision to life with precision and respect for your home. We maintain a clean, safe job site throughout the build.",
         icon: <HardHat className="w-8 h-8" />,
-        image: "/process-4-v3.webp",
+        image: "/framing-1.webp",
+        imageAlt: "BrownBoot crew framing an addition during construction",
+        imageWidth: 1024,
+        imageHeight: 768,
         details: ["Skilled craftsmanship", "Daily clean-up", "Progress updates", "Careful finish and repair work"]
     },
     {
         name: "Final Walkthrough",
         description: "We don't consider the job done until you're completely satisfied. We'll walk through every detail together to ensure perfection.",
         icon: <CheckCircle className="w-8 h-8" />,
-        image: "/process-5-v2.webp",
+        image: "/gallery/bathroom-walk-in-shower.webp",
+        imageAlt: "Finished bathroom with a walk-in tiled shower and white double vanity",
+        imageWidth: 1400,
+        imageHeight: 1050,
         details: ["Final inspection", "Detail touch-ups", "Maintenance guidance", "Project sign-off"]
     }
 ];
@@ -97,7 +103,7 @@ const ProcessPage = () => {
                                     viewport={{ once: true }}
                                     className="w-full lg:w-1/2 space-y-6"
                                 >
-                                    <div className="flex items-center gap-4 text-primary font-bold text-sm tracking-widest uppercase">
+                                    <div className="flex items-center gap-4 text-primary-ink font-bold text-sm tracking-widest uppercase">
                                         <span className="bg-primary/10 px-4 py-2 rounded-full">Step 0{idx + 1}</span>
                                     </div>
                                     <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900 tracking-tight">{step.name}</h2>
@@ -126,17 +132,26 @@ const ProcessPage = () => {
                                     viewport={{ once: true }}
                                     className="w-full lg:w-1/2"
                                 >
+                                    {step.image ? (
                                     <div className="aspect-video bg-slate-100 rounded-3xl overflow-hidden shadow-2xl border-8 border-white group relative">
                                         <img
                                             src={step.image}
-                                            alt={step.name}
-                                            width={1024}
-                                            height={768}
+                                            alt={step.imageAlt ?? step.name}
+                                            width={step.imageWidth ?? 1024}
+                                            height={step.imageHeight ?? 768}
                                             loading="lazy"
                                             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                                     </div>
+                                    ) : (
+                                    <div className="aspect-video bg-slate-50 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center justify-center gap-4 text-primary-ink">
+                                        <div className="w-20 h-20 rounded-full bg-white border border-slate-100 shadow-sm flex items-center justify-center">
+                                            {step.icon}
+                                        </div>
+                                        <p className="text-sm font-bold uppercase tracking-widest text-slate-600">{step.name}</p>
+                                    </div>
+                                    )}
                                 </motion.div>
                             </div>
                         ))}

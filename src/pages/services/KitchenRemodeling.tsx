@@ -13,15 +13,15 @@ const KitchenRemodeling = () => {
         <div className="bg-white">
             <SEO
                 title="Kitchen Remodeling Manor PA | Custom Kitchen Design"
-                description="Elevate your home with Westmoreland County's premier kitchen remodeler. Luxury custom cabinetry, quartz countertops, and modern layouts designed for longevity."
+                description="Kitchen remodeling in Manor, PA and Westmoreland County. Custom cabinetry, countertops, and layouts planned for everyday use."
                 keywords="Kitchen Remodeling Manor PA, Custom Kitchen Design Greensburg, Modern Kitchen Renovations PA, Kitchen Design Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/kitchen-remodeling"
             />
             <ServiceSchema
                 name="Kitchen Remodeling"
-                description="Elevate your home with Westmoreland County's premier kitchen remodeler. Luxury custom cabinetry, quartz countertops, and modern layouts designed for longevity."
+                description="Kitchen remodeling in Manor, PA and Westmoreland County. Custom cabinetry, countertops, and layouts planned for everyday use."
                 url="https://www.brownbootrr.com/services/kitchen-remodeling"
-                image="/gallery-kitchen.webp"
+                image="/gallery/kitchen-white-shaker.webp"
             />
 
             {/* Hero Section */}
@@ -29,8 +29,8 @@ const KitchenRemodeling = () => {
                 <div className="absolute inset-0 z-0 text-center">
                     <div className="absolute inset-0 bg-slate-950/70 z-10" />
                     <img
-                        src="/gallery-kitchen.webp"
-                        alt="Kitchen Remodeling"
+                        src="/gallery/kitchen-white-shaker.webp"
+                        alt="Finished kitchen with white shaker cabinets, black countertops, and wood-look flooring"
                         width={640}
                         height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"

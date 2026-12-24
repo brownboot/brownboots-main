@@ -36,7 +36,7 @@ const Greensburg = () => {
     return (
         <>
             <SEO
-                title={`${fullCity} Expert Home Remodeling | BrownBoot`}
+                title="Greensburg PA Remodeling | Bathrooms, Kitchens & Flooring | BrownBoot"
                 description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Greensburg, PA, for historic homes and established Westmoreland neighborhoods.`}
                 keywords={`Greensburg PA Remodeling, Home Repair Greensburg, Kitchen Remodel Greensburg PA, Bathroom Renovation Greensburg, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/greensburg"

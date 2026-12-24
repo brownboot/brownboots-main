@@ -21,7 +21,7 @@ const BasementRemodeling = () => {
                 name="Basement Remodeling"
                 description="Unlock your home's potential. We specialize in turning Westmoreland County basements into beautiful living areas, home offices, and guest suites."
                 url="https://www.brownbootrr.com/services/basement-remodeling"
-                image="/gallery-basement.webp"
+                image="/gallery/flooring-living.webp"
             />
 
             {/* Hero Section */}
@@ -29,8 +29,8 @@ const BasementRemodeling = () => {
                 <div className="absolute inset-0 z-0 text-center">
                     <div className="absolute inset-0 bg-slate-950/70 z-10" />
                     <img
-                        src="/gallery-basement.webp"
-                        alt="Basement Remodeling"
+                        src="/gallery/flooring-living.webp"
+                        alt="Finished living room with new wood-look plank flooring"
                         width={640}
                         height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"

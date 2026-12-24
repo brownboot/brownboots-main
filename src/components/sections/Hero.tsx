@@ -9,16 +9,15 @@ export function Hero() {
     <section className="relative min-h-screen flex items-center overflow-hidden bg-slate-950 text-white pt-20">
       {/* Background with Decorative Elements */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-slate-950/60 z-10" />
         <img
-          src="/hero-home-v3.webp"
-          alt="Finished residential interior remodeled by BrownBoot"
-          width={768}
-          height={1024}
+          src="/gallery/kitchen-gray.webp"
+          alt="Finished kitchen with gray cabinets, white island, and pendant lights"
+          width={1400}
+          height={1050}
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900/80 to-slate-950/80 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/45 to-slate-950/25 z-10" />
       </div>
 
       {/* Subtle Effects Layer */}
@@ -54,9 +53,9 @@ export function Hero() {
             </a>
 
             <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight tracking-tighter">
-              Tile, Bathrooms & Flooring. <br />
+              Quality Remodeling. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-primary drop-shadow-sm">
-                Careful Home Repairs.
+                Built Around Your Home.
               </span>
             </h1>
 
@@ -68,7 +67,7 @@ export function Hero() {
             />
 
             <p className="text-slate-300 text-lg md:text-xl max-w-xl mb-10 leading-relaxed">
-              From tile and bathrooms to flooring and home repairs, BrownBoot Repairs & Remodeling is a residential company that treats your house with care.
+              Bathrooms | Kitchens | Flooring | Finish Carpentry
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
