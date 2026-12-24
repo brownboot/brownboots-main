@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Calendar, CheckCircle, ClipboardCheck, HardHat, PencilRuler, Phone } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../SEO';
 import ServiceSchema from '../seo/ServiceSchema';
@@ -43,7 +44,13 @@ const processSteps = [
     { name: "Walkthrough", icon: CheckCircle, desc: "We walk the finished work with you and take care of the details before we call the job done." },
 ];
 
-const ServiceLandingPage = ({ content }: { content: ServiceLandingContent }) => {
+const ServiceLandingPage = ({
+    content,
+    afterHero,
+}: {
+    content: ServiceLandingContent;
+    afterHero?: ReactNode;
+}) => {
     return (
         <div className="bg-white">
             <SEO
@@ -108,6 +115,8 @@ const ServiceLandingPage = ({ content }: { content: ServiceLandingContent }) => 
                     </motion.div>
                 </div>
             </section>
+
+            {afterHero}
 
             <section className="py-24 bg-white border-b border-slate-50">
                 <div className="container mx-auto px-4 max-w-4xl text-center">
