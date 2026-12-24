@@ -36,6 +36,13 @@ export const galleryPhotos: GalleryPhoto[] = [
     height: 1050,
   },
   {
+    src: "/gallery/kitchen-white-shaker.webp",
+    alt: "Finished kitchen with white shaker cabinets, black countertops, and wood-look flooring",
+    label: "Kitchen Update",
+    width: 1086,
+    height: 1448,
+  },
+  {
     src: "/gallery/flooring-living.webp",
     alt: "Finished living room with new wood-look plank flooring",
     label: "Flooring Installation",
@@ -94,5 +101,5 @@ export const recentProjectPhotos: GalleryPhoto[] = [
   galleryPhotos[0],
   galleryPhotos[1],
   galleryPhotos[3],
-  galleryPhotos[4],
+  galleryPhotos[5],
 ];
