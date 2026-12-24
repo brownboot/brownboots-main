@@ -8,6 +8,7 @@ import { Locations } from "./components/sections/Locations";
 import { Contact } from "./components/sections/Contact";
 import { Footer } from "./components/sections/Footer";
 import { MobileContactBar } from "./components/MobileContactBar";
+import { GoogleAdsTracking } from "./components/GoogleAdsTracking";
 import ScrollToTop from "./components/ScrollToTop";
 import SEO from "./components/SEO";
 import HomeBusinessSchema from "./components/seo/HomeBusinessSchema";
@@ -21,6 +22,7 @@ const WaterDamageRestoration = lazy(() => import("./pages/services/WaterDamageRe
 const TileInstallation = lazy(() => import("./pages/services/TileInstallation"));
 const FlooringInstallation = lazy(() => import("./pages/services/FlooringInstallation"));
 const HandymanServices = lazy(() => import("./pages/services/HandymanServices"));
+const DrywallRepair = lazy(() => import("./pages/services/DrywallRepair"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const LocationsPage = lazy(() => import("./pages/LocationsPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
@@ -81,7 +83,7 @@ function ClientShell() {
   const padForContactBar = normalizedPath !== "/quote";
 
   return (
-    <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-24 md:pb-0" : ""}`}>
+    <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-36 md:pb-0" : ""}`}>
       <Navbar />
       <main>
         <Routes>
@@ -104,6 +106,8 @@ function ClientShell() {
           <Route path="/services/tile-installation" element={<RoutePage path="/services/tile-installation" Lazy={TileInstallation} />} />
           <Route path="/services/flooring-installation" element={<RoutePage path="/services/flooring-installation" Lazy={FlooringInstallation} />} />
           <Route path="/services/handyman-services" element={<RoutePage path="/services/handyman-services" Lazy={HandymanServices} />} />
+          <Route path="/services/drywall-repair" element={<RoutePage path="/services/drywall-repair" Lazy={DrywallRepair} />} />
+          <Route path="/services/drywall" element={<Navigate to="/services/drywall-repair" replace />} />
           <Route path="/locations/manor" element={<RoutePage path="/locations/manor" Lazy={Manor} />} />
           <Route path="/locations/irwin" element={<RoutePage path="/locations/irwin" Lazy={Irwin} />} />
           <Route path="/locations/greensburg" element={<RoutePage path="/locations/greensburg" Lazy={Greensburg} />} />
@@ -116,6 +120,7 @@ function ClientShell() {
       </main>
       <Footer />
       <MobileContactBar />
+      <GoogleAdsTracking />
     </div>
   );
 }

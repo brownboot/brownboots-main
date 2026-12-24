@@ -2,6 +2,7 @@ export const SITE_ORIGIN = "https://www.brownbootrr.com";
 
 export const CONTACT_PHONE_DISPLAY = "(724) 995-3320";
 export const CONTACT_PHONE_TEL = "724-995-3320";
+export const CONTACT_PHONE_SMS = "sms:+17249953320";
 export const CONTACT_EMAIL = "contact@brownbootrr.com";
 
 export function canonicalUrl(pathOrUrl: string): string {

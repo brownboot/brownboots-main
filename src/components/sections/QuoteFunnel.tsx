@@ -26,6 +26,7 @@ import {
     Home,
 } from 'lucide-react';
 import { submitLead, uploadQuotePhoto } from '../../lib/leadSubmit';
+import { trackGoogleAdsLeadConversion } from '../../lib/googleAds';
 import { compressQuotePhoto } from '../../lib/photoCompress';
 import { FormSubmitError } from '../shared/FormSubmitError';
 import { HoneypotField, isHoneypotTriggered } from '../shared/HoneypotField';
@@ -309,6 +310,7 @@ export const QuoteFunnel = () => {
             });
             if (succeeded) {
                 setIsSubmitted(true);
+                trackGoogleAdsLeadConversion();
             } else {
                 setSubmitError(true);
             }

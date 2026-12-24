@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChefHat, Bath, Box, Scaling, Droplets, ArrowRight, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
+import { ChefHat, Bath, Box, Scaling, Droplets, ArrowRight, CheckCircle2, Grid3x3, Layers, Wrench, PaintBucket } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
@@ -63,6 +63,13 @@ const ServicesPage = () => {
             icon: Wrench,
             link: "/services/handyman-services",
             features: ["Interior Repairs", "Finish Fixes", "Punch-List Work"]
+        },
+        {
+            title: "Drywall Repair",
+            description: "Wall and ceiling patches, plus drywall replacement after leaks or everyday damage.",
+            icon: PaintBucket,
+            link: "/services/drywall-repair",
+            features: ["Wall Patches", "Ceiling Repair", "Finish Work"]
         }
     ];
 
@@ -70,8 +77,8 @@ const ServicesPage = () => {
         <div className="pb-16">
             <SEO
                 title="Our Services | BrownBoot Repairs & Remodeling"
-                description="Explore tile, bathroom, flooring, basement, kitchen, trim, water damage restoration, and handyman services from BrownBoot, based in Manor, PA, for Westmoreland County homes."
-                keywords="Home Remodeling Services, Kitchen Remodeling, Bathroom Renovations, Basement Finishing, Trim Carpentry, Water Damage Restoration, Tile Installation, Flooring Installation, Handyman Services"
+                description="Explore tile, bathroom, flooring, basement, kitchen, trim, water damage restoration, handyman, and drywall repair services from BrownBoot, based in Manor, PA, for Westmoreland County homes."
+                keywords="Home Remodeling Services, Kitchen Remodeling, Bathroom Renovations, Basement Finishing, Trim Carpentry, Water Damage Restoration, Tile Installation, Flooring Installation, Handyman Services, Drywall Repair"
                 canonical="https://www.brownbootrr.com/services"
             />
 

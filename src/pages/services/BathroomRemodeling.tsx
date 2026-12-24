@@ -13,13 +13,13 @@ const BathroomRemodeling = () => {
         <div className="bg-white">
             <SEO
                 title="Bathroom Remodeling Manor PA | Luxury Bath Renovations"
-                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Greensburg and Irwin."
+                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Manor, PA and Westmoreland County."
                 keywords="Bathroom Remodeling Manor PA, Luxury Bath Renovations Greensburg, Custom Shower Installation, Bathroom Design Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/bathroom-remodeling"
             />
             <ServiceSchema
                 name="Bathroom Remodeling"
-                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Greensburg and Irwin."
+                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Manor, PA and Westmoreland County."
                 url="https://www.brownbootrr.com/services/bathroom-remodeling"
                 image="/gallery-bathroom.webp"
             />

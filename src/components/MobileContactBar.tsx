@@ -1,5 +1,6 @@
-import { Phone } from "lucide-react";
+import { MessageSquare, Phone } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { CONTACT_PHONE_SMS } from "../lib/site";
 
 export function MobileContactBar() {
   const { pathname } = useLocation();
@@ -16,7 +17,7 @@ export function MobileContactBar() {
     >
       <nav
         aria-label="Quick contact"
-        className="grid grid-cols-2 gap-3 px-4 py-3"
+        className="grid grid-cols-2 gap-2 px-3 py-3"
       >
         <a
           href="tel:+17249953320"
@@ -26,10 +27,18 @@ export function MobileContactBar() {
           <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
           Call
         </a>
+        <a
+          href={CONTACT_PHONE_SMS}
+          aria-label="Text BrownBoot at (724) 995-3320"
+          className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-900"
+        >
+          <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+          Text us
+        </a>
         <Link
           to="/quote"
           aria-label="Request a quote"
-          className="inline-flex items-center justify-center rounded-2xl bg-primary px-3 py-3 text-sm font-bold text-white"
+          className="col-span-2 inline-flex items-center justify-center rounded-2xl bg-primary px-3 py-3 text-sm font-bold text-white"
         >
           Request a Quote
         </Link>

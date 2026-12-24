@@ -54,9 +54,9 @@ export function Hero() {
             </a>
 
             <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight tracking-tighter">
-              Precision Repairs. <br />
+              Tile, Bathrooms & Flooring. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-primary drop-shadow-sm">
-                Expert Remodeling.
+                Careful Home Repairs.
               </span>
             </h1>
 
@@ -68,7 +68,7 @@ export function Hero() {
             />
 
             <p className="text-slate-300 text-lg md:text-xl max-w-xl mb-10 leading-relaxed">
-              From luxury kitchens to finished basements, BrownBoot Repairs & Remodeling delivers craftsmanship that raises the value of your home.
+              From tile and bathrooms to flooring and home repairs, BrownBoot Repairs & Remodeling is a residential company that treats your house with care.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
