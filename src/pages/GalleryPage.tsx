@@ -1,78 +1,22 @@
 import { motion } from 'framer-motion';
-import { Camera, Home, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-
-const projects = [
-    {
-        image: "/gallery-kitchen.webp",
-        title: "Modern Kitchen Transformation",
-        category: "Full Remodel",
-        description: "A complete kitchen overhaul featuring custom white cabinetry, premium granite finishes, and a modern open-concept layout."
-    },
-    {
-        image: "/kitchen-after-2.webp",
-        title: "Kitchen - Detail & Finish",
-        category: "Full Remodel",
-        description: "Highlighting the high-end hardware, custom shelving, and meticulous attention to detail in the finished space."
-    },
-    {
-        image: "/kitchen-during-1.webp",
-        title: "Living Room Remodel in Progress",
-        category: "Full Remodel",
-        description: "A look at the professional installation process and utility updates during the peak of this major transformation."
-    },
-    {
-        image: "/project-kitchen-before-1.webp",
-        title: "Kitchen - Before",
-        category: "Full Remodel",
-        description: "The original state of the kitchen, showcasing the dramatic improvement in functionality and style."
-    },
-    {
-        image: "/bathroom-after-1.webp",
-        title: "Bedroom Refresh",
-        category: "Remodeling",
-        description: "From dated carpet to modern flooring and fresh paint, this bedroom was completely revitalized for a cozy, premium feel."
-    },
-    {
-        image: "/project-bedroom-before-1.webp",
-        title: "Bedroom - Before",
-        category: "Remodeling",
-        description: "Initial state of the bedroom prior to our team stepping in to modernize the space."
-    },
-    {
-        image: "/living-after-1.webp",
-        title: "Living Room Floor Update",
-        category: "Flooring",
-        description: "Installation of high-durability modern flooring that completely changes the aesthetic and feel of the main living area."
-    },
-    {
-        image: "/gallery-bathroom.webp",
-        title: "Bathroom Modernization",
-        category: "Bathroom",
-        description: "A sleek, clean bathroom update featuring new tiling and fixtures for a professional finish."
-    },
-    {
-        image: "/framing-1.webp",
-        title: "Structural Framing",
-        category: "Additions",
-        description: "Professional structural framing for a new home addition, highlighting our expert carpentry work."
-    }
-];
+import { galleryPhotos } from '../lib/galleryPhotos';
 
 const GalleryPage = () => {
     return (
         <div className="pt-24 pb-20">
             <SEO
                 title="Project Gallery | BrownBoot Repairs & Remodeling"
-                description="Explore our portfolio of high-end home remodeling projects across Westmoreland County, including kitchens, bathrooms, and custom basements."
+                description="See finished bathroom, kitchen, flooring, trim, and deck work from BrownBoot Repairs & Remodeling in Westmoreland County."
                 keywords="Home Remodeling Gallery, Kitchen Photos, Bathroom Renovation Portfolio, Custom Carpentry Showcase"
                 canonical="https://www.brownbootrr.com/gallery"
             />
 
             {/* Hero Section */}
             <section className="relative py-20 bg-slate-950 overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/gallery-kitchen.webp')] bg-cover bg-center opacity-20"></div>
+                <div className="absolute inset-0 bg-[url('/gallery/bathroom-walk-in-shower.webp')] bg-cover bg-center opacity-20"></div>
                 <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/80 to-slate-950"></div>
 
                 <div className="container mx-auto px-4 relative z-10 text-center">
@@ -88,7 +32,7 @@ const GalleryPage = () => {
                             Project <span className="text-primary">Gallery</span>
                         </h1>
                         <p className="text-xl text-slate-400 leading-relaxed">
-                            A showcase of our commitment to craftsmanship, quality, and stunning home transformations.
+                            Finished bathrooms, kitchens, floors, trim, and decks from recent BrownBoot jobs.
                         </p>
                     </motion.div>
                 </div>
@@ -97,53 +41,33 @@ const GalleryPage = () => {
             {/* Gallery Grid */}
             <section className="py-20 bg-white">
                 <div className="container mx-auto px-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {projects.map((project, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                        {galleryPhotos.map((photo, index) => (
+                            <motion.figure
+                                key={photo.src}
+                                initial={{ opacity: 0, y: 16 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="group bg-slate-50 rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500"
+                                transition={{ delay: Math.min(index, 5) * 0.05 }}
+                                className="m-0"
                             >
-                                <div className="aspect-[4/3] overflow-hidden relative">
+                                <div className="aspect-square overflow-hidden bg-slate-100">
                                     <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        width={800}
-                                        height={600}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        src={photo.src}
+                                        alt={photo.alt}
+                                        width={photo.width}
+                                        height={photo.height}
+                                        loading={index < 3 ? "eager" : "lazy"}
+                                        decoding="async"
+                                        className="w-full h-full object-cover"
                                     />
-                                    <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                                        <Camera className="text-white w-10 h-10" />
-                                    </div>
-                                    <div className="absolute top-6 left-6">
-                                        <span className="bg-white/90 backdrop-blur-sm text-slate-900 text-xs font-bold px-4 py-2 rounded-full shadow-sm uppercase tracking-wider">
-                                            {project.category}
-                                        </span>
-                                    </div>
                                 </div>
-                                <div className="p-8">
-                                    <h3 className="text-2xl font-display font-bold text-slate-900 mb-3">{project.title}</h3>
-                                    <p className="text-slate-600 leading-relaxed mb-6 italic">
-                                        {project.description}
-                                    </p>
-                                    <div className="pt-6 border-t border-slate-200 flex items-center justify-between">
-                                        <div className="flex items-center gap-2 text-slate-400 text-sm">
-                                            <Home className="w-4 h-4" />
-                                            <span>Full Transformation</span>
-                                        </div>
-                                        <Link
-                                            to="/contact"
-                                            className="text-link font-bold text-sm hover:underline"
-                                        >
-                                            Inquire Project
-                                        </Link>
-                                    </div>
-                                </div>
-                            </motion.div>
+                                {photo.label ? (
+                                    <figcaption className="mt-4 text-sm font-medium tracking-wide text-slate-600">
+                                        {photo.label}
+                                    </figcaption>
+                                ) : null}
+                            </motion.figure>
                         ))}
                     </div>
 
