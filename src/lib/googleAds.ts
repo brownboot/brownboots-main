@@ -8,12 +8,12 @@
  *
  * The site loads googletagmanager only when the conversion ID is a real AW-
  * identifier. The lead conversion fires only after a successful quote submit.
- * Leave the phone label empty until a phone conversion action exists.
+ * The phone conversion fires only when a tel: link for (724) 995-3320 is clicked.
  */
 
 export const GOOGLE_ADS_CONVERSION_ID = "AW-17907175041";
 export const GOOGLE_ADS_LEAD_CONVERSION_LABEL = "su6ICL7Rn-QcEIGd59pC";
-export const GOOGLE_ADS_PHONE_CONVERSION_LABEL = "";
+export const GOOGLE_ADS_PHONE_CONVERSION_LABEL = "q5ZvCMHEwNMdEIGd59pC";
 
 const CONVERSION_ID_PATTERN = /^AW-\d+$/;
 
