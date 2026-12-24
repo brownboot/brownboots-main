@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import {
+  getGoogleAdsPhoneConversionLabel,
   isBrownBootPhoneHref,
   isGoogleAdsEnabled,
   loadGoogleAdsTag,
@@ -13,6 +14,10 @@ export function GoogleAdsTracking() {
     }
 
     loadGoogleAdsTag();
+
+    if (!getGoogleAdsPhoneConversionLabel()) {
+      return;
+    }
 
     const onClick = (event: MouseEvent) => {
       const target = event.target;

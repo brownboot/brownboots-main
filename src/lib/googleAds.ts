@@ -1,18 +1,18 @@
 /**
  * Google Ads conversion tracking.
  *
- * Leave these constants empty until the real Google Ads values exist.
  * Optional Vite env vars override the constants when set:
  *   VITE_GOOGLE_ADS_CONVERSION_ID
  *   VITE_GOOGLE_ADS_LEAD_CONVERSION_LABEL
  *   VITE_GOOGLE_ADS_PHONE_CONVERSION_LABEL
  *
- * The site loads googletagmanager and sends hits only when the conversion ID
- * is a real AW- identifier. Placeholder or empty values stay fully inactive.
+ * The site loads googletagmanager only when the conversion ID is a real AW-
+ * identifier. The lead conversion fires only after a successful quote submit.
+ * Leave the phone label empty until a phone conversion action exists.
  */
 
-export const GOOGLE_ADS_CONVERSION_ID = "";
-export const GOOGLE_ADS_LEAD_CONVERSION_LABEL = "";
+export const GOOGLE_ADS_CONVERSION_ID = "AW-17907175041";
+export const GOOGLE_ADS_LEAD_CONVERSION_LABEL = "su6ICL7Rn-QcEIGd59pC";
 export const GOOGLE_ADS_PHONE_CONVERSION_LABEL = "";
 
 const CONVERSION_ID_PATTERN = /^AW-\d+$/;
