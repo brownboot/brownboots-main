@@ -1,8 +1,48 @@
 import ServiceLandingPage from '../../components/services/ServiceLandingPage';
+import BeforeAfterSlider from '../../components/shared/BeforeAfterSlider';
+import { drywallComparisons } from '../../lib/drywallComparisons';
+
+const DrywallComparisons = () => {
+    return (
+        <section className="border-b border-slate-100 bg-slate-50 py-20" aria-labelledby="drywall-comparisons-heading">
+            <div className="container mx-auto px-4">
+                <div className="mx-auto mb-12 max-w-3xl text-center">
+                    <h2 id="drywall-comparisons-heading" className="mb-4 text-3xl font-display font-bold tracking-tight text-slate-900 md:text-5xl">
+                        Before and After Drywall Work
+                    </h2>
+                    <p className="text-lg leading-relaxed text-slate-600">
+                        Drag the handle, or use the arrow keys, to compare each repair. The photos are labeled Before and After.
+                    </p>
+                </div>
+
+                <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 md:grid-cols-3 md:gap-6">
+                    {drywallComparisons.map((comparison) => (
+                        <figure key={comparison.id} className="mx-auto w-full max-w-md md:max-w-none">
+                            <BeforeAfterSlider
+                                beforeSrc={comparison.beforeSrc}
+                                afterSrc={comparison.afterSrc}
+                                beforeAlt={comparison.beforeAlt}
+                                afterAlt={comparison.afterAlt}
+                                width={comparison.width}
+                                height={comparison.height}
+                                label={`${comparison.title} before and after comparison`}
+                            />
+                            <figcaption className="mt-4 text-center">
+                                <h3 className="font-display text-xl font-bold text-slate-900">{comparison.title}</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-slate-600">{comparison.description}</p>
+                            </figcaption>
+                        </figure>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
 
 const DrywallRepair = () => {
     return (
         <ServiceLandingPage
+            afterHero={<DrywallComparisons />}
             content={{
                 seoTitle: "Drywall Repair Manor PA | Walls, Ceilings & Patch Work",
                 seoDescription: "Drywall repair from Manor, PA. BrownBoot patches damaged walls and ceilings, cuts out ruined drywall, and finishes the surfaces for Westmoreland County homes.",
