@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChefHat, Bath, Droplets, ArrowRight, Box, Scaling, CheckCircle2, Grid3x3, Layers, Wrench } from 'lucide-react';
+import { ChefHat, Bath, Droplets, ArrowRight, Box, Scaling, CheckCircle2, Grid3x3, Layers, Wrench, PaintBucket } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const services = [
@@ -58,6 +58,13 @@ const services = [
     icon: Wrench,
     link: "/services/handyman-services",
     features: ["Interior Repairs", "Finish Fixes", "Punch-List Work"]
+  },
+  {
+    title: "Drywall Repair",
+    description: "Wall and ceiling patches, plus drywall replacement after leaks or everyday damage.",
+    icon: PaintBucket,
+    link: "/services/drywall-repair",
+    features: ["Wall Patches", "Ceiling Repair", "Finish Work"]
   }
 ];
 

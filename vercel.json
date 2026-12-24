@@ -14,7 +14,9 @@
         { "source": "/investment-guide", "destination": "/quote", "permanent": true },
         { "source": "/investment-guide/", "destination": "/quote", "permanent": true },
         { "source": "/services/windows-doors", "destination": "/services", "permanent": true },
-        { "source": "/services/windows-doors/", "destination": "/services", "permanent": true }
+        { "source": "/services/windows-doors/", "destination": "/services", "permanent": true },
+        { "source": "/services/drywall", "destination": "/services/drywall-repair", "permanent": true },
+        { "source": "/services/drywall/", "destination": "/services/drywall-repair", "permanent": true }
     ],
     "rewrites": [
         { "source": "/services", "destination": "/services/index.html" },
@@ -51,6 +53,8 @@
         { "source": "/services/flooring-installation/", "destination": "/services/flooring-installation/index.html" },
         { "source": "/services/handyman-services", "destination": "/services/handyman-services/index.html" },
         { "source": "/services/handyman-services/", "destination": "/services/handyman-services/index.html" },
+        { "source": "/services/drywall-repair", "destination": "/services/drywall-repair/index.html" },
+        { "source": "/services/drywall-repair/", "destination": "/services/drywall-repair/index.html" },
         { "source": "/locations/manor", "destination": "/locations/manor/index.html" },
         { "source": "/locations/manor/", "destination": "/locations/manor/index.html" },
         { "source": "/locations/irwin", "destination": "/locations/irwin/index.html" },

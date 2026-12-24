@@ -1,32 +1,35 @@
-
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const projects = [
     {
-        image: "/gallery-kitchen.webp",
-        title: "Modern Kitchen Transformation",
+        image: "/gallery/kitchen-gray.webp",
+        title: "Finished Kitchen Update",
         category: "Kitchen Remodeling",
-        location: "Irwin, PA"
+        width: 1400,
+        height: 1050,
     },
     {
-        image: "/gallery-bathroom.webp",
-        title: "Luxury Master Suite Bath",
+        image: "/gallery/bathroom-walk-in-shower.webp",
+        title: "Walk-In Shower Bath",
         category: "Bathroom Remodeling",
-        location: "Greensburg, PA"
+        width: 1400,
+        height: 1050,
     },
     {
-        image: "/gallery-basement.webp",
-        title: "Open Basement Finishing",
-        category: "Basement Remodeling",
-        location: "Murrysville, PA"
+        image: "/gallery/flooring-living.webp",
+        title: "Wood-Look Flooring",
+        category: "Flooring Installation",
+        width: 1050,
+        height: 1400,
     },
     {
-        image: "/gallery-trim.webp",
-        title: "Custom Trim & Carpentry",
+        image: "/gallery/door-interior.webp",
+        title: "Interior Door and Trim",
         category: "Trim & Carpentry",
-        location: "North Huntingdon, PA"
+        width: 1080,
+        height: 1351,
     }
 ];
 
@@ -35,12 +38,8 @@ interface RelatedProjectsProps {
     limit?: number;
 }
 
-const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
-    const cityProjects = city
-        ? projects.filter(p => p.location.includes(city)).slice(0, limit)
-        : projects.slice(0, limit);
-    const filteredProjects = cityProjects.length > 0 ? cityProjects : projects.slice(0, limit);
-    const headingCity = city && cityProjects.length > 0 ? city : undefined;
+const RelatedProjects = ({ limit = 3 }: RelatedProjectsProps) => {
+    const visibleProjects = projects.slice(0, limit);
 
     return (
         <section className="py-24 bg-white">
@@ -49,7 +48,7 @@ const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
                     <div>
                         <span className="text-primary font-bold uppercase tracking-widest text-sm mb-4 block">Proven Results</span>
                         <h2 className="text-3xl md:text-4xl font-display font-bold text-slate-900">
-                            {headingCity ? `Recent Projects in ${headingCity}` : 'Recent Projects'}
+                            Recent Projects
                         </h2>
                     </div>
                     <Link to="/gallery" className="text-link font-bold flex items-center gap-2 hover:gap-3 transition-all">
@@ -58,9 +57,9 @@ const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {filteredProjects.map((project, index) => (
+                    {visibleProjects.map((project, index) => (
                         <motion.div
-                            key={index}
+                            key={project.image}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -70,8 +69,8 @@ const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
                             <img
                                 src={project.image}
                                 alt={project.title}
-                                width={640}
-                                height={640}
+                                width={project.width}
+                                height={project.height}
                                 loading="lazy"
                                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                             />
@@ -79,10 +78,6 @@ const RelatedProjects = ({ city, limit = 3 }: RelatedProjectsProps) => {
                             <div className="absolute inset-0 p-8 flex flex-col justify-end">
                                 <span className="text-primary font-bold text-sm uppercase tracking-wider mb-2">{project.category}</span>
                                 <h4 className="text-white font-bold text-2xl mb-1">{project.title}</h4>
-                                <p className="text-slate-300 flex items-center gap-1 text-sm">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                                    {project.location}
-                                </p>
                             </div>
                         </motion.div>
                     ))}

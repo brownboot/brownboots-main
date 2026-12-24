@@ -36,7 +36,7 @@ const Irwin = () => {
     return (
         <>
             <SEO
-                title={`${fullCity} Expert Home Remodeling | BrownBoot`}
+                title="Irwin PA Remodeling | Bathrooms, Kitchens & Flooring | BrownBoot"
                 description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Irwin, PA, from downtown near the Lamp Theatre to Penns Woods and Norwin Estates nearby.`}
                 keywords={`Irwin PA Remodeling, Home Repair Irwin, Kitchen Remodel Irwin PA, Bathroom Renovation Irwin, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/irwin"

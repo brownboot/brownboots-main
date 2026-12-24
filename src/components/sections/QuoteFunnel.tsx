@@ -26,6 +26,7 @@ import {
     Home,
 } from 'lucide-react';
 import { submitLead, uploadQuotePhoto } from '../../lib/leadSubmit';
+import { trackGoogleAdsLeadConversion } from '../../lib/googleAds';
 import { compressQuotePhoto } from '../../lib/photoCompress';
 import { FormSubmitError } from '../shared/FormSubmitError';
 import { HoneypotField, isHoneypotTriggered } from '../shared/HoneypotField';
@@ -309,6 +310,7 @@ export const QuoteFunnel = () => {
             });
             if (succeeded) {
                 setIsSubmitted(true);
+                trackGoogleAdsLeadConversion();
             } else {
                 setSubmitError(true);
             }
@@ -392,7 +394,7 @@ export const QuoteFunnel = () => {
     return (
         <div className="max-w-2xl mx-auto">
             <div className="mb-8 md:mb-12">
-                <div className="flex justify-between items-center mb-4 text-sm font-bold text-slate-400 uppercase tracking-widest">
+                <div className="flex justify-between items-center mb-4 text-sm font-bold text-slate-600 uppercase tracking-widest">
                     <span>Step {currentStep + 1} of {steps.length}</span>
                     <span>{Math.round(progress)}% Complete</span>
                 </div>

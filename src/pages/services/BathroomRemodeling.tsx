@@ -13,15 +13,15 @@ const BathroomRemodeling = () => {
         <div className="bg-white">
             <SEO
                 title="Bathroom Remodeling Manor PA | Luxury Bath Renovations"
-                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Greensburg and Irwin."
+                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Manor, PA and Westmoreland County."
                 keywords="Bathroom Remodeling Manor PA, Luxury Bath Renovations Greensburg, Custom Shower Installation, Bathroom Design Westmoreland County"
                 canonical="https://www.brownbootrr.com/services/bathroom-remodeling"
             />
             <ServiceSchema
                 name="Bathroom Remodeling"
-                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Greensburg and Irwin."
+                description="Transform your bathroom into a spa-like retreat. Expert tile work, custom vanities, and premium fixtures for homeowners in Manor, PA and Westmoreland County."
                 url="https://www.brownbootrr.com/services/bathroom-remodeling"
-                image="/gallery-bathroom.webp"
+                image="/gallery/bathroom-walk-in-shower.webp"
             />
 
             {/* Hero Section */}
@@ -29,8 +29,8 @@ const BathroomRemodeling = () => {
                 <div className="absolute inset-0 z-0 text-center">
                     <div className="absolute inset-0 bg-slate-950/70 z-10" />
                     <img
-                        src="/gallery-bathroom.webp"
-                        alt="Bathroom Remodeling"
+                        src="/gallery/bathroom-walk-in-shower.webp"
+                        alt="Finished bathroom with a walk-in tiled shower and white double vanity"
                         width={640}
                         height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"

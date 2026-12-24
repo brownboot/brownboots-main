@@ -63,6 +63,7 @@ export function Navbar() {
                   <Link to="/services/tile-installation" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Tile Installation</Link>
                   <Link to="/services/flooring-installation" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Flooring Installation</Link>
                   <Link to="/services/handyman-services" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Handyman Services</Link>
+                  <Link to="/services/drywall-repair" className="block px-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-primary rounded-lg transition-colors font-medium">Drywall Repair</Link>
                 </div>
               </div>
             </div>
@@ -175,6 +176,7 @@ export function Navbar() {
                     { to: "/services/tile-installation", label: "Tile" },
                     { to: "/services/flooring-installation", label: "Flooring" },
                     { to: "/services/handyman-services", label: "Handyman" },
+                    { to: "/services/drywall-repair", label: "Drywall" },
                     { to: "/services", label: "All Services →" },
                   ].map(({ to, label }) => (
                     <Link

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Calendar, CheckCircle, ClipboardCheck, HardHat, PencilRuler, Phone } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../SEO';
 import ServiceSchema from '../seo/ServiceSchema';
@@ -17,6 +18,7 @@ export interface ServiceLandingContent {
     schemaName: string;
     heroImage: string;
     heroImageAlt: string;
+    heroObjectPosition?: string;
     heroTitle: string;
     heroAccent: string;
     heroBody: string;
@@ -42,7 +44,13 @@ const processSteps = [
     { name: "Walkthrough", icon: CheckCircle, desc: "We walk the finished work with you and take care of the details before we call the job done." },
 ];
 
-const ServiceLandingPage = ({ content }: { content: ServiceLandingContent }) => {
+const ServiceLandingPage = ({
+    content,
+    afterHero,
+}: {
+    content: ServiceLandingContent;
+    afterHero?: ReactNode;
+}) => {
     return (
         <div className="bg-white">
             <SEO
@@ -67,6 +75,7 @@ const ServiceLandingPage = ({ content }: { content: ServiceLandingContent }) => 
                         width={640}
                         height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"
+                        style={content.heroObjectPosition ? { objectPosition: content.heroObjectPosition } : undefined}
                     />
                     <div className="absolute inset-0 opacity-30 pointer-events-none z-10">
                         <AnimatedGradient />
@@ -106,6 +115,8 @@ const ServiceLandingPage = ({ content }: { content: ServiceLandingContent }) => 
                     </motion.div>
                 </div>
             </section>
+
+            {afterHero}
 
             <section className="py-24 bg-white border-b border-slate-50">
                 <div className="container mx-auto px-4 max-w-4xl text-center">

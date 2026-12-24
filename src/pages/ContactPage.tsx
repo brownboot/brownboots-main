@@ -1,16 +1,17 @@
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, CheckCircle, Facebook, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle, Facebook, Instagram, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { QuoteFunnel } from '../components/sections/QuoteFunnel';
 import SEO from '../components/SEO';
 import { AnimatedGradient } from '../components/effects/AnimatedGradient';
 import { Particles } from '../components/effects/Particles';
 import { LightBeams } from '../components/effects/LightBeams';
+import { CONTACT_PHONE_SMS } from '../lib/site';
 
 const ContactPage = () => {
 
     return (
-        <div className="pb-16">
+        <div className="pb-16 overflow-x-hidden">
             <SEO
                 title="Contact Us | BrownBoot Repairs & Remodeling"
                 description="Get a free estimate for your remodeling project in Westmoreland County. Contact BrownBoot Repairs & Remodeling today for quality craftsmanship you can trust."
@@ -74,9 +75,16 @@ const ContactPage = () => {
                                             <Phone className="w-6 h-6 text-primary" />
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-slate-900 text-lg mb-1">Call Anywhere</h4>
+                                            <h4 className="font-bold text-slate-900 text-lg mb-1">Call or Text</h4>
                                             <a href="tel:724-995-3320" className="text-2xl font-display font-bold text-primary hover:underline leading-none">
                                                 (724) 995-3320
+                                            </a>
+                                            <a
+                                                href={CONTACT_PHONE_SMS}
+                                                className="mt-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-900 hover:border-primary/30 hover:text-primary transition-colors"
+                                            >
+                                                <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                                                Text us
                                             </a>
                                         </div>
                                     </div>

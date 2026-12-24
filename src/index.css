@@ -107,3 +107,8 @@
     border-width: 0;
   }
 }
+
+.bg-primary.text-white,
+.hover\:bg-primary:hover {
+  background-color: #C40000;
+}

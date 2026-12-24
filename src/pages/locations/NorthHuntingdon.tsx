@@ -36,7 +36,7 @@ const NorthHuntingdon = () => {
     return (
         <>
             <SEO
-                title={`${fullCity} Expert Home Remodeling | BrownBoot`}
+                title="North Huntingdon PA Remodeling | Bathrooms, Kitchens & Flooring | BrownBoot"
                 description={`Tile, bathroom, flooring, basement, and kitchen remodeling in North Huntingdon, PA, from Indian Lake Point to Penns Woods and nearby streets.`}
                 keywords={`North Huntingdon PA Remodeling, Home Repair North Huntingdon, Kitchen Remodel North Huntingdon PA, Bathroom Renovation North Huntingdon, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/north-huntingdon"

@@ -36,7 +36,7 @@ const Jeannette = () => {
     return (
         <>
             <SEO
-                title={`${fullCity} Expert Home Remodeling | BrownBoot`}
+                title="Jeannette PA Remodeling | Bathrooms, Kitchens & Flooring | BrownBoot"
                 description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Jeannette, PA, from Clay Avenue to Jeannette South and nearby streets.`}
                 keywords={`Jeannette PA Remodeling, Home Repair Jeannette, Kitchen Remodel Jeannette PA, Bathroom Renovation Jeannette, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/jeannette"
@@ -146,7 +146,7 @@ const Jeannette = () => {
                     },
                     {
                         from: "Clay Avenue Historic District",
-                        text: "Positioned near the heart of the city, we're the premier choice for renovations that respect Jeannette's industrial heritage."
+                        text: "Positioned near the heart of the city, we're a trusted choice for renovations that respect Jeannette's industrial heritage."
                     }
                 ]}
             />

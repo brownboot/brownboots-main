@@ -35,7 +35,7 @@ const Manor = () => {
     return (
         <>
             <SEO
-                title={`${fullCity} Home Remodeling & Repair | BrownBoot`}
+                title="Manor PA Remodeling | Bathrooms, Kitchens & Flooring | BrownBoot"
                 description={`Owner-operated remodeling in Manor, PA. BrownBoot handles tile, bathrooms, flooring, basements, kitchens, finish carpentry, and select handyman work.`}
                 keywords={`Manor PA Remodeling, Home Repair Manor PA, Tile Installation Manor, Bathroom Remodel Manor PA, Flooring Installation Manor`}
                 canonical="https://www.brownbootrr.com/locations/manor"

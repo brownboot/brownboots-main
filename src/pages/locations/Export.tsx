@@ -36,7 +36,7 @@ const Export = () => {
     return (
         <>
             <SEO
-                title={`${fullCity} Expert Home Remodeling | BrownBoot`}
+                title="Export PA Remodeling | Bathrooms, Kitchens & Flooring | BrownBoot"
                 description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Export, PA, for homes near the Heritage Trail and Manordale Farms.`}
                 keywords={`Export PA Remodeling, Home Repair Export, Kitchen Remodel Export PA, Bathroom Renovation Export, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/export"

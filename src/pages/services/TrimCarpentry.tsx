@@ -21,7 +21,7 @@ const TrimCarpentry = () => {
                 name="Trim Carpentry"
                 description="Master-class finish carpentry in Westmoreland County. From elegant crown molding to custom library shelving, we add the details that make a home."
                 url="https://www.brownbootrr.com/services/trim-carpentry"
-                image="/gallery-trim.webp"
+                image="/gallery/door-interior.webp"
             />
 
             {/* Hero Section */}
@@ -29,8 +29,8 @@ const TrimCarpentry = () => {
                 <div className="absolute inset-0 z-0 text-center">
                     <div className="absolute inset-0 bg-slate-950/70 z-10" />
                     <img
-                        src="/gallery-trim.webp"
-                        alt="Trim Carpentry"
+                        src="/gallery/door-interior.webp"
+                        alt="Finished white six-panel interior door with new trim"
                         width={640}
                         height={640}
                         className="absolute inset-0 w-full h-full object-cover opacity-50"

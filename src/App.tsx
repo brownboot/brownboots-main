@@ -7,6 +7,7 @@ import { Locations } from "./components/sections/Locations";
 import { Contact } from "./components/sections/Contact";
 import { Footer } from "./components/sections/Footer";
 import { MobileContactBar } from "./components/MobileContactBar";
+import { GoogleAdsTracking } from "./components/GoogleAdsTracking";
 import ScrollToTop from "./components/ScrollToTop";
 import SEO from "./components/SEO";
 import HomeBusinessSchema from "./components/seo/HomeBusinessSchema";
@@ -18,6 +19,7 @@ import WaterDamageRestoration from "./pages/services/WaterDamageRestoration";
 import TileInstallation from "./pages/services/TileInstallation";
 import FlooringInstallation from "./pages/services/FlooringInstallation";
 import HandymanServices from "./pages/services/HandymanServices";
+import DrywallRepair from "./pages/services/DrywallRepair";
 import ServicesPage from "./pages/ServicesPage";
 import LocationsPage from "./pages/LocationsPage";
 import ContactPage from "./pages/ContactPage";
@@ -39,7 +41,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 const MainLayout = () => (
   <>
     <SEO
-      title="Tile, Bathroom & Flooring Remodeling in Manor, PA | BrownBoot"
+      title="Bathroom, Kitchen & Flooring Remodeling in Manor, PA | BrownBoot"
       description="Owner-operated tile, bathroom, flooring, basement, and kitchen remodeling from Manor, PA. Residential work across Westmoreland County for local homes."
       keywords="Tile Installation Manor PA, Bathroom Remodeling Manor PA, Flooring Installation Manor PA, Basement Remodeling, Kitchen Remodeling Westmoreland County"
       canonical="https://www.brownbootrr.com/"
@@ -59,7 +61,7 @@ export function AppShell() {
   const padForContactBar = normalizedPath !== "/quote";
 
   return (
-    <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-24 md:pb-0" : ""}`}>
+    <div className={`font-sans text-slate-900 bg-white selection:bg-primary/20 selection:text-primary ${padForContactBar ? "pb-48 md:pb-0" : ""}`}>
       <Navbar />
       <main>
         <Routes>
@@ -82,6 +84,8 @@ export function AppShell() {
           <Route path="/services/tile-installation" element={<TileInstallation />} />
           <Route path="/services/flooring-installation" element={<FlooringInstallation />} />
           <Route path="/services/handyman-services" element={<HandymanServices />} />
+          <Route path="/services/drywall-repair" element={<DrywallRepair />} />
+          <Route path="/services/drywall" element={<Navigate to="/services/drywall-repair" replace />} />
 
           <Route path="/locations/manor" element={<Manor />} />
           <Route path="/locations/irwin" element={<Irwin />} />
@@ -95,6 +99,7 @@ export function AppShell() {
       </main>
       <Footer />
       <MobileContactBar />
+      <GoogleAdsTracking />
     </div>
   );
 }

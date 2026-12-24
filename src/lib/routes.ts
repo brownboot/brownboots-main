@@ -9,6 +9,7 @@ export const PUBLIC_ROUTES = [
   "/services/tile-installation",
   "/services/flooring-installation",
   "/services/handyman-services",
+  "/services/drywall-repair",
   "/locations",
   "/locations/manor",
   "/locations/irwin",

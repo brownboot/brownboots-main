@@ -15,20 +15,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     height: 1050,
   },
   {
-    src: "/gallery/bathroom-vanity.webp",
-    alt: "Finished bathroom with a dark vanity, granite top, and wood-look flooring",
-    label: "Bathroom Remodel",
-    width: 1050,
-    height: 1400,
-  },
-  {
-    src: "/gallery/bathroom-light-fixture.webp",
-    alt: "Finished bathroom vanity light installed above a round mirror",
-    label: "Bathroom Remodel",
-    width: 1050,
-    height: 1400,
-  },
-  {
     src: "/gallery/kitchen-gray.webp",
     alt: "Finished kitchen with gray cabinets, white island, and pendant lights",
     label: "Kitchen Update",
@@ -57,6 +43,13 @@ export const galleryPhotos: GalleryPhoto[] = [
     height: 1400,
   },
   {
+    src: "/gallery/bathroom-vanity.webp",
+    alt: "Finished bathroom with a dark vanity, granite top, and wood-look flooring",
+    label: "Bathroom Remodel",
+    width: 1050,
+    height: 1400,
+  },
+  {
     src: "/gallery/door-entry.webp",
     alt: "Finished white entry door with new trim and hardware",
     label: "Interior Trim",
@@ -78,20 +71,30 @@ export const galleryPhotos: GalleryPhoto[] = [
     height: 1351,
   },
   {
-    src: "/gallery/window-glass-block.webp",
-    alt: "Finished glass-block window with a center vent",
-    width: 1050,
-    height: 1400,
-  },
-  {
     src: "/gallery/deck-trex.webp",
     alt: "Finished composite deck with dark railings",
+    label: "Deck",
     width: 1050,
     height: 1400,
   },
   {
     src: "/gallery/deck-pressure-treated.webp",
     alt: "Finished wood deck with stairs and dark railings",
+    label: "Deck",
+    width: 1050,
+    height: 1400,
+  },
+  {
+    src: "/gallery/window-glass-block.webp",
+    alt: "Finished glass-block window with a center vent",
+    label: "Interior Trim",
+    width: 1050,
+    height: 1400,
+  },
+  {
+    src: "/gallery/bathroom-light-fixture.webp",
+    alt: "Finished bathroom vanity light installed above a round mirror",
+    label: "Bathroom Remodel",
     width: 1050,
     height: 1400,
   },
@@ -99,7 +102,7 @@ export const galleryPhotos: GalleryPhoto[] = [
 
 export const recentProjectPhotos: GalleryPhoto[] = [
   galleryPhotos[0],
+  galleryPhotos[2],
   galleryPhotos[1],
   galleryPhotos[3],
-  galleryPhotos[5],
 ];

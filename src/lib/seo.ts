@@ -59,6 +59,11 @@ export const PRIORITY_SERVICES = [
     name: "Select handyman services",
     summary: "Interior repairs and punch-list work that fits a residential remodel.",
   },
+  {
+    href: "/services/drywall-repair",
+    name: "Drywall repair",
+    summary: "Wall and ceiling patches, plus drywall replacement after leaks or everyday damage.",
+  },
 ] as const;
 
 export const RELATED_SERVICES: Record<string, { href: string; label: string }[]> = {
@@ -88,6 +93,7 @@ export const RELATED_SERVICES: Record<string, { href: string; label: string }[]>
     { href: "/services/tile-installation", label: "tile installation" },
     { href: "/services/basement-remodeling", label: "basement remodeling" },
     { href: "/services/handyman-services", label: "handyman services" },
+    { href: "/services/drywall-repair", label: "drywall repair" },
   ],
   "/services/tile-installation": [
     { href: "/services/bathroom-remodeling", label: "bathroom remodeling" },
@@ -103,6 +109,12 @@ export const RELATED_SERVICES: Record<string, { href: string; label: string }[]>
     { href: "/services/trim-carpentry", label: "trim carpentry" },
     { href: "/services/flooring-installation", label: "flooring installation" },
     { href: "/services/tile-installation", label: "tile installation" },
+    { href: "/services/drywall-repair", label: "drywall repair" },
+  ],
+  "/services/drywall-repair": [
+    { href: "/services/handyman-services", label: "handyman services" },
+    { href: "/services/water-damage-restoration", label: "water damage restoration" },
+    { href: "/services/trim-carpentry", label: "trim carpentry" },
   ],
 };
 
@@ -116,6 +128,7 @@ export const ROUTE_LABELS: Record<string, string> = {
   "/services/tile-installation": "Tile Installation",
   "/services/flooring-installation": "Flooring Installation",
   "/services/handyman-services": "Handyman Services",
+  "/services/drywall-repair": "Drywall Repair",
   "/locations": "Service Areas",
   "/locations/manor": "Manor",
   "/locations/irwin": "Irwin",

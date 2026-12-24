@@ -20,6 +20,7 @@ const routeImporters: Record<string, () => Promise<PageModule>> = {
   "/services/tile-installation": () => import("./pages/services/TileInstallation"),
   "/services/flooring-installation": () => import("./pages/services/FlooringInstallation"),
   "/services/handyman-services": () => import("./pages/services/HandymanServices"),
+  "/services/drywall-repair": () => import("./pages/services/DrywallRepair"),
   "/locations/manor": () => import("./pages/locations/Manor"),
   "/locations/irwin": () => import("./pages/locations/Irwin"),
   "/locations/greensburg": () => import("./pages/locations/Greensburg"),

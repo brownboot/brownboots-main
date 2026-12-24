@@ -36,7 +36,7 @@ const Murrysville = () => {
     return (
         <>
             <SEO
-                title={`${fullCity} Expert Home Remodeling | BrownBoot`}
+                title="Murrysville PA Remodeling | Bathrooms, Kitchens & Flooring | BrownBoot"
                 description={`Tile, bathroom, flooring, basement, and kitchen remodeling in Murrysville, PA, for homes throughout the Franklin Regional area.`}
                 keywords={`Murrysville PA Remodeling, Home Repair Murrysville, Kitchen Remodel Murrysville PA, Bathroom Renovation Murrysville, ${fullCity} Contractor`}
                 canonical="https://www.brownbootrr.com/locations/murrysville"
